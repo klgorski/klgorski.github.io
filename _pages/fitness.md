@@ -257,7 +257,7 @@ classes: wide
     <span class="viz-tile-note" id="stat-active-note"></span>
   </div>
   <div class="viz-tile">
-    <span class="viz-tile-label">Average pace</span>
+    <span class="viz-tile-label">Average run pace</span>
     <span class="viz-tile-value" id="stat-pace">–</span>
   </div>
   <div class="viz-tile">

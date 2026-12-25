@@ -423,7 +423,9 @@
     setText("stat-time", duration(t.movingMin));
     setText("stat-count", t.count.toLocaleString());
     setText("stat-elevation", num(t.elevationM, 0) + "<span class=\"viz-tile-unit\">m</span>");
-    setText("stat-pace", t.paceMinPerKm ? pace(toPace(t.paceMinPerKm)) + "<span class=\"viz-tile-unit\">" + paceUnit() + "</span>" : "–");
+    // Runs only: a pace blended with swims and walks describes none of them.
+    var runPace = totals(scoped.filter(function (a) { return a.sport === "Run"; })).paceMinPerKm;
+    setText("stat-pace", runPace ? pace(toPace(runPace)) + "<span class=\"viz-tile-unit\">" + paceUnit() + "</span>" : "–");
     setText("stat-streak", s.longest + "<span class=\"viz-tile-unit\">d</span>");
     setText("stat-streak-note", s.current ? "current: " + s.current + (s.current === 1 ? " day" : " days") : "no active streak");
     setText("stat-active-note", s.active + " active " + (s.active === 1 ? "day" : "days"));
