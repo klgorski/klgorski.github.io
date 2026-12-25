@@ -190,20 +190,27 @@
   }
 
   function totals(activities) {
-    var distance = 0, moving = 0, elevation = 0;
+    var distance = 0, moving = 0, elevation = 0, measured = 0, measuredMin = 0;
     activities.forEach(function (a) {
       distance += a.distance_km || 0;
       moving += a.moving_time_min || 0;
       elevation += a.elevation_m || 0;
+      // Indoor rides and gym sessions record time but no distance.
+      if (a.distance_km > 0) {
+        measured += 1;
+        measuredMin += a.moving_time_min || 0;
+      }
     });
     return {
       count: activities.length,
+      measured: measured,
       distanceKm: distance,
       movingMin: moving,
       elevationM: elevation,
       // Ratio of sums, not the mean of the paces: a 1 km jog must not weigh as
-      // much as a 20 km long run.
-      paceMinPerKm: distance > 0 ? moving / distance : null,
+      // much as a 20 km long run. Sessions with no distance are left out: their
+      // time would slow the average without a kilometre to show for it.
+      paceMinPerKm: distance > 0 ? measuredMin / distance : null,
     };
   }
 
@@ -951,7 +958,9 @@
         "<td>" + chip(sport) + "</td>" +
         "<td>" + subset.length + "</td>" +
         "<td class=\"is-lead\">" + clock(t.movingMin / subset.length) + "</td>" +
-        "<td>" + num(toDistance(t.distanceKm / subset.length), 2) + " " + distanceUnit() + "</td>" +
+        "<td>" + (t.measured
+          ? num(toDistance(t.distanceKm / t.measured), 2) + " " + distanceUnit()
+          : "–") + "</td>" +
         "<td>" + (shown === null ? "–" : pace(shown) +
           "<span class=\"viz-unit\"> " + paceUnitOf(sport) + "</span>") + "</td>" +
         "</tr>";
