@@ -95,6 +95,19 @@ classes: wide
 -->
 <div id="replay" hidden>
 
+<figure class="viz-figure replay" id="replay-run" aria-label="Runs of one type replayed along their elevation profiles">
+  <div class="viz-filters">
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-kind-label">Workout</span><div class="viz-segmented" id="r-kind" role="group" aria-labelledby="r-kind-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-count-label">Show</span><div class="viz-segmented" id="r-count" role="group" aria-labelledby="r-count-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-clockmode-label">Clock</span><div class="viz-segmented" id="r-clockmode" role="group" aria-labelledby="r-clockmode-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-speed-label">Speed</span><div class="viz-segmented" id="r-speed" role="group" aria-labelledby="r-speed-label"></div></div>
+  </div>
+  <div class="replay-player"><button type="button" id="r-play">Play</button><span class="replay-clock" id="r-clock">0:00</span><input type="range" id="r-seek" aria-label="Run clock" min="0" step="1" value="0"></div>
+  <svg id="r-chart" role="img" aria-label="Runs moving along their elevation profiles, with pace below"></svg>
+  <div class="replay-key"><span id="r-old"></span><i style="background:linear-gradient(90deg,#ee9a72,#7a2c0c)"></i><span id="r-new"></span></div>
+  <table class="replay-table" id="r-table"></table>
+</figure>
+
 <figure class="viz-figure replay" id="replay-swim" aria-label="Pool swims replayed as dots along a 25-yard line">
   <div class="viz-filters">
     <div class="viz-filter-group"><span class="viz-filter-label" id="s-dist-label">Distance</span><div class="viz-segmented" id="s-dist" role="group" aria-labelledby="s-dist-label"></div></div>
@@ -109,19 +122,6 @@ classes: wide
   <p class="replay-said" id="s-said"></p>
   <p class="replay-label" id="s-trend-title"></p>
   <svg id="s-trend" role="img" aria-label="Swim time by date"></svg>
-</figure>
-
-<figure class="viz-figure replay" id="replay-run" aria-label="Runs of one type replayed along their elevation profiles">
-  <div class="viz-filters">
-    <div class="viz-filter-group"><span class="viz-filter-label" id="r-kind-label">Workout</span><div class="viz-segmented" id="r-kind" role="group" aria-labelledby="r-kind-label"></div></div>
-    <div class="viz-filter-group"><span class="viz-filter-label" id="r-count-label">Show</span><div class="viz-segmented" id="r-count" role="group" aria-labelledby="r-count-label"></div></div>
-    <div class="viz-filter-group"><span class="viz-filter-label" id="r-clockmode-label">Clock</span><div class="viz-segmented" id="r-clockmode" role="group" aria-labelledby="r-clockmode-label"></div></div>
-    <div class="viz-filter-group"><span class="viz-filter-label" id="r-speed-label">Speed</span><div class="viz-segmented" id="r-speed" role="group" aria-labelledby="r-speed-label"></div></div>
-  </div>
-  <div class="replay-player"><button type="button" id="r-play">Play</button><span class="replay-clock" id="r-clock">0:00</span><input type="range" id="r-seek" aria-label="Run clock" min="0" step="1" value="0"></div>
-  <svg id="r-chart" role="img" aria-label="Runs moving along their elevation profiles, with pace below"></svg>
-  <div class="replay-key"><span id="r-old"></span><i style="background:linear-gradient(90deg,#ee9a72,#7a2c0c)"></i><span id="r-new"></span></div>
-  <table class="replay-table" id="r-table"></table>
 </figure>
 
 <div class="replay-tip" id="replay-tip"></div>
