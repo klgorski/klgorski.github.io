@@ -394,12 +394,6 @@ classes: wide
   <div id="table-activities"></div>
 </figure>
 
-<p class="viz-footnote">
-  <a href="https://github.com/klgorski/Strava-Analysis-Project">Code</a> ·
-  <a href="{{ '/assets/data/summary.json' | relative_url }}">summary.json</a> ·
-  <a href="{{ '/assets/data/forecast.json' | relative_url }}">forecast.json</a>
-</p>
-
 </div>
 </div>
 
