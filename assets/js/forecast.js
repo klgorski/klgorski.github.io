@@ -977,6 +977,22 @@
     });
   }
 
+  /* The next run on Karl's schedule: threshold on Tuesday, easy on Thursday,
+     long on Saturday. The day of a run still shows that run. Reckoned in San
+     Diego, so a visitor's own time zone does not change the answer. */
+  var NEXT_RUN = {
+    Sun: "threshold", Mon: "threshold", Tue: "threshold",
+    Wed: "easy", Thu: "easy",
+    Fri: "long", Sat: "long",
+  };
+
+  function nextType(now) {
+    var day = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }).format(now);
+    var kind = NEXT_RUN[day];
+    var known = book.types.some(function (t) { return t.kind === kind; });
+    return known ? kind : book.types[0].kind;
+  }
+
   function showType(kind) {
     payload = book.types.filter(function (t) { return t.kind === kind; })[0];
     var buttons = document.querySelectorAll("#forecast-kind button");
@@ -1035,7 +1051,7 @@
         // Re-read in case the toggle was clicked while this was in flight.
         unit = currentUnit();
         bindTypes();
-        showType(book.types[0].kind);
+        showType(nextType(new Date()));
       })
       .catch(function (error) {
         hide("could not load (" + error.message + ").");
