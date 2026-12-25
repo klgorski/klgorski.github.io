@@ -440,7 +440,7 @@
     // column below it named the one in the data -- the mismatch criterionOf
     // exists to prevent, one element further out.
     var summary = toggle ? toggle.querySelector("summary") : null;
-    if (summary) summary.textContent = "Show the " + criterion + " order selection";
+    if (summary) summary.textContent = criterion + " order selection";
     renderTable(
       id,
       ["Order (p, q)", esc(criterion), "Δ" + esc(criterion), "Converged"],
@@ -471,7 +471,6 @@
 
   function renderHeadline() {
     var arma = byKey("log_arma");
-    var u = responseUnit();
 
     var next = arma && arma.forecast[0];
     if (next) {
@@ -484,8 +483,7 @@
       // reader will actually plan around.
       setText(
         "forecast-next-meta",
-        "probably between " + value(convert(next.lo80), 2) + " and " +
-        value(convert(next.hi80), 2) + " " + esc(u)
+        "80%: " + value(convert(next.lo80), 2) + "–" + value(convert(next.hi80), 2)
       );
     }
 
@@ -494,8 +492,7 @@
       setText("forecast-trend", signed(trend.estimate, 3));
       setText(
         "forecast-trend-meta",
-        nativeUnit() + " per log-session · p = " + pvalue(trend.p_value) +
-        (trend.p_value !== null && trend.p_value < 0.05 ? "" : " — too noisy to call a trend yet")
+        nativeUnit() + " per log-session · p = " + pvalue(trend.p_value)
       );
     }
 
@@ -511,7 +508,7 @@
     setText(
       "forecast-sample-meta",
       esc(payload.sport_types.join("/").toLowerCase()) +
-      (payload.n_observations === 1 ? "" : "s") + " so far"
+      (payload.n_observations === 1 ? "" : "s")
     );
   }
 
@@ -891,31 +888,6 @@
     }).join("");
   }
 
-  /* The specification under a chart title, as typeset algebra rather than the
-     ASCII forecast.json ships. It is built by the same armaSpec/lltSpec the
-     "What the models say" card uses, so the line under the chart and the line
-     in that card can never drift apart.
-
-     The fallback is the publisher's own `specification` string -- what this
-     element showed before -- because a reader whose browser never ran MathJax
-     is better served by readable ASCII than by a paragraph of backslashes.
-     That is a different degrade path from the equations card, which has no
-     ASCII twin to fall back to and shows its TeX source instead. */
-  function specLine(id, tex, ascii) {
-    var node = document.getElementById(id);
-    if (!node) return;
-    if (!tex) {
-      node.textContent = ascii || "";
-      return;
-    }
-    node.innerHTML = tex;
-    node.classList.add("is-math");
-    typeset(node, function () {
-      node.classList.remove("is-math");
-      node.textContent = ascii || "";
-    });
-  }
-
   function byKey(key) {
     var found = payload.models.filter(function (m) { return m.key === key; });
     return found.length ? found[0] : null;
@@ -930,9 +902,6 @@
 
     setText("title-arma", esc(arma.label));
     setText("title-llt", esc(llt.label));
-    specLine("spec-arma", armaSpec(arma), arma.specification);
-    specLine("spec-llt", lltSpec(llt), llt.specification);
-
     fanChart("chart-forecast-arma", arma);
     fanChart("chart-forecast-llt", llt);
     fanLegend("legend-arma", arma);
@@ -954,10 +923,6 @@
       "fit-arma",
       "log-likelihood " + num(arma.fit.loglik, 2) + " · AIC " + num(arma.fit.aic, 2) +
       " · BIC " + num(arma.fit.bic, 2) +
-      (orderGrid(arma)
-        ? " · order chosen by " + esc(criterionOf(arma)) + " over " +
-          orderGrid(arma).length + " candidate orders"
-        : "") +
       (arma.ljung_box
         ? " · Ljung–Box(" + arma.ljung_box.lags + ") " + num(arma.ljung_box.statistic, 2) +
           ", p = " + pvalue(arma.ljung_box.p_value)
@@ -971,51 +936,6 @@
         ? " · Ljung–Box(" + llt.ljung_box.lags + ") " + num(llt.ljung_box.statistic, 2) +
           ", p = " + pvalue(llt.ljung_box.p_value)
         : "")
-    );
-  }
-
-  function renderMeta() {
-    var settings = payload.forecast_settings;
-    var EFFORT_UNITS = { distance_km: " km", total_elevation_gain: " m" };
-    var effort = Object.keys(settings.future_effort).map(function (name) {
-      var digits = name === "distance_km" ? 2 : 0;
-      return paramLabel(name).toLowerCase() + " " +
-        num(settings.future_effort[name], digits) + (EFFORT_UNITS[name] || "");
-    }).join(", ");
-
-    setText(
-      "forecast-meta",
-      "Both models learn from " + payload.n_observations + " " +
-      esc(payload.sport_types.join("/").toLowerCase()) + "s between " +
-      longDate(payload.first_activity) + " and " + longDate(payload.last_activity) +
-      ", then look " + settings.steps + " sessions ahead, assuming each one is like the last few (" +
-      effort + ")."
-    );
-
-    var generated = payload.generated_at ? new Date(payload.generated_at) : null;
-    setText(
-      "forecast-generated",
-      generated
-        ? "Last refitted " + generated.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })
-        : ""
-    );
-
-    var warning = document.getElementById("forecast-warning");
-    if (warning) {
-      if (payload.warning) {
-        warning.textContent = payload.warning;
-        warning.hidden = false;
-      } else {
-        warning.hidden = true;
-      }
-    }
-
-    var failures = payload.models.reduce(function (sum, m) { return sum + (m.bootstrap_failures || 0); }, 0);
-    setText(
-      "forecast-failures",
-      failures
-        ? failures + (failures === 1 ? " refit" : " refits") + " failed and were left out."
-        : ""
     );
   }
 
@@ -1074,7 +994,6 @@
         ready = true;
         // Re-read in case the toggle was clicked while this was in flight.
         unit = currentUnit();
-        renderMeta();
         renderAll();
       })
       .catch(function (error) {

@@ -614,6 +614,11 @@
 
 /* -- card furniture ----------------------------------------------------- */
 
+/* The scripts leave a foot empty when there is nothing to say. */
+.viz-figure-foot:empty {
+  display: none;
+}
+
 .viz-figure-foot {
   border-top: 1px solid var(--border);
   padding: 0.65em 1.1em;
@@ -941,4 +946,242 @@
 /* Warmer inset than the plain page surface, matching the design pass. */
 .viz-callout {
   background: var(--inset);
+}
+
+/* ======================================================================
+   Workout replays (replay.js)
+   ====================================================================== */
+
+.replay {
+  padding: 1em 1.1em;
+  overflow: visible;
+}
+
+.replay .viz-filters {
+  gap: 0.7em 1.4em;
+  padding: 0;
+  margin: 0 0 0.8em;
+  border: 0;
+}
+
+/* Seven workout types do not fit one phone-width row. */
+.replay .viz-segmented {
+  flex-wrap: wrap;
+}
+
+.replay-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8em;
+  margin-bottom: 0.4em;
+}
+
+.replay-player button {
+  appearance: none;
+  min-width: 5.5em;
+  min-height: 2.6em;
+  border: 0;
+  border-radius: 6px;
+  background: var(--text-primary);
+  color: var(--surface-1);
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.replay-player button:focus-visible,
+.replay-table button:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+.replay-player input {
+  flex: 1 1 160px;
+  min-width: 0;
+  height: 2.2em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  accent-color: var(--text-primary);
+}
+
+.replay-clock {
+  min-width: 4.2ch;
+  font-size: 1.2em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.replay svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  overflow: visible;
+}
+
+.replay svg text {
+  font: 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+  fill: var(--text-secondary);
+}
+
+.replay svg .strong {
+  fill: var(--text-primary);
+  font-weight: 600;
+}
+
+.replay svg .halo {
+  paint-order: stroke;
+  stroke: var(--surface-1);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.replay svg .axis path {
+  display: none;
+}
+
+.replay svg .axis line {
+  stroke: var(--gridline);
+}
+
+.replay-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.75em;
+  color: var(--text-secondary);
+}
+
+.replay-key i {
+  width: 84px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.replay p.replay-said {
+  min-height: 1.5em;
+  margin: 0.6em 0 1em;
+  font-size: 0.85em;
+}
+
+.replay p.replay-label {
+  margin: 0;
+  font-size: 0.8em;
+  color: var(--text-secondary);
+}
+
+/* The theme makes every table a scrolling block. */
+.replay-table {
+  display: table;
+  width: 100%;
+  margin: 0.8em 0 0;
+  border-collapse: collapse;
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-table th,
+.replay-table td {
+  padding: 0.2em 0.5em;
+  text-align: right;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.replay-table thead,
+.replay-table tr {
+  background: none;
+  border: 0;
+}
+
+.replay-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.replay-table th:first-child,
+.replay-table td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.replay-table button {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.4em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.replay-table button i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.replay-table .on {
+  background: var(--surface-2);
+}
+
+.replay-table .on button,
+.replay-table .best {
+  font-weight: 700;
+}
+
+.replay-tip {
+  position: fixed;
+  z-index: 9;
+  display: none;
+  max-width: 290px;
+  padding: 8px 10px;
+  border: 1px solid var(--baseline);
+  border-radius: 6px;
+  background: var(--surface-1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.13);
+  font-size: 13px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.replay-tip div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-tip b {
+  min-width: 4.6em;
+}
+
+.replay-tip i {
+  flex: none;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.replay-tip .h {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .replay .viz-filter-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2em;
+  }
 }

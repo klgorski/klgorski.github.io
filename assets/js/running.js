@@ -883,9 +883,9 @@
       num(toDistance(t.distanceKm), 1) + " " + distanceUnit(),
     ];
     parts.push(generatedAt
-      ? "pulled from Strava, last updated " +
-        generatedAt.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })
-      : "pulled from Strava");
+      ? "updated " +
+        generatedAt.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+      : "from Strava");
     setText("viz-headline", parts.join(" · "));
   }
 
@@ -961,15 +961,14 @@
       "<table><thead><tr>" +
         "<th scope=\"col\">Sport</th>" +
         "<th scope=\"col\">Activities</th>" +
-        "<th scope=\"col\">Mean moving time <span class=\"viz-unit\">mm:ss</span></th>" +
-        "<th scope=\"col\">Mean distance</th>" +
-        "<th scope=\"col\">Mean pace</th>" +
+        "<th scope=\"col\">Moving time</th>" +
+        "<th scope=\"col\">Distance</th>" +
+        "<th scope=\"col\">Pace</th>" +
       "</tr></thead><tbody>" + body + "</tbody></table>";
   }
 
   // -- the performance chart ----------------------------------------------
 
-  var DEGREE_NAMES = { 1: "Linear", 2: "Quadratic", 3: "Cubic" };
 
   /* Least squares against a Vandermonde in x rescaled to [0, 1]. The rescale
      is not cosmetic: on raw epoch-day numbers the cubic normal equations are
@@ -1151,16 +1150,7 @@
           pointHitRadius: 0,
           tension: 0,
         });
-        notes.push(
-          "The " + sport.toLowerCase() + " line is a " + DEGREE_NAMES[fit.degree].toLowerCase() +
-          " fit through " + points.length + " " + sport.toLowerCase() +
-          (points.length === 1 ? "" : "s") +
-          (fit.r2 === null ? "" : " (R² = " + num(fit.r2, 2) + ")")
-        );
-      } else {
-        notes.push(
-          "Not enough " + sport.toLowerCase() + "s in this range to draw a trend line"
-        );
+        if (fit.r2 !== null) notes.push(sport + " trend R² " + num(fit.r2, 2));
       }
 
       datasets.push({
@@ -1204,10 +1194,7 @@
     }
     setText("legend-performance", legendHtml.join(""));
 
-    if (rightSport && !hasRight) {
-      notes.push("No " + rightSport.toLowerCase() + "s yet, so the right axis is empty for now");
-    }
-    setText("fit-performance", notes.length ? esc(notes.join(". ")) + "." : "");
+    setText("fit-performance", esc(notes.join(" · ")));
 
     draw("chart-performance", {
       type: "scatter",
@@ -1345,7 +1332,7 @@
     renderActivities(scoped);
 
     setText("viz-scope-note", scoped.length
-      ? longDate(scoped[0].date) + " to " + longDate(scoped[scoped.length - 1].date)
+      ? ""
       : "No activities in this range.");
   }
 

@@ -62,7 +62,7 @@ classes: wide
 
   <figure class="viz-figure">
     <div class="viz-figure-head">
-      <h2 class="viz-figure-title">Mean performance time by activity type</h2>
+      <h2 class="viz-figure-title">Averages by sport</h2>
     </div>
     <div class="viz-matrix" id="table-sport-means"></div>
   </figure>
@@ -90,6 +90,45 @@ classes: wide
 </figure>
 
 <!--
+  Workout replays, drawn by replay.js from replay.json. Hidden until that file
+  loads, and independent of the summary and the forecast. No titles, by choice.
+-->
+<div id="replay" hidden>
+
+<figure class="viz-figure replay" id="replay-swim" aria-label="Pool swims replayed as dots along a 25-yard line">
+  <div class="viz-filters">
+    <div class="viz-filter-group"><span class="viz-filter-label" id="s-dist-label">Distance</span><div class="viz-segmented" id="s-dist" role="group" aria-labelledby="s-dist-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="s-pick-label">Each day</span><div class="viz-segmented" id="s-pick" role="group" aria-labelledby="s-pick-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="s-count-label">Show</span><div class="viz-segmented" id="s-count" role="group" aria-labelledby="s-count-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="s-layout-label">Layout</span><div class="viz-segmented" id="s-layout" role="group" aria-labelledby="s-layout-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="s-speed-label">Speed</span><div class="viz-segmented" id="s-speed" role="group" aria-labelledby="s-speed-label"></div></div>
+  </div>
+  <div class="replay-player"><button type="button" id="s-play">Play</button><span class="replay-clock" id="s-clock">0:00</span><input type="range" id="s-seek" aria-label="Swim clock" min="0" step="0.1" value="0"></div>
+  <svg id="s-pool" role="img" aria-label="Dots swimming back and forth along a 25-yard line"></svg>
+  <div class="replay-key"><span id="s-old"></span><i style="background:linear-gradient(90deg,#84b9f3,#0e3d7e)"></i><span id="s-new"></span></div>
+  <p class="replay-said" id="s-said"></p>
+  <p class="replay-label" id="s-trend-title"></p>
+  <svg id="s-trend" role="img" aria-label="Swim time by date"></svg>
+</figure>
+
+<figure class="viz-figure replay" id="replay-run" aria-label="Runs of one type replayed along their elevation profiles">
+  <div class="viz-filters">
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-kind-label">Workout</span><div class="viz-segmented" id="r-kind" role="group" aria-labelledby="r-kind-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-count-label">Show</span><div class="viz-segmented" id="r-count" role="group" aria-labelledby="r-count-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-clockmode-label">Clock</span><div class="viz-segmented" id="r-clockmode" role="group" aria-labelledby="r-clockmode-label"></div></div>
+    <div class="viz-filter-group"><span class="viz-filter-label" id="r-speed-label">Speed</span><div class="viz-segmented" id="r-speed" role="group" aria-labelledby="r-speed-label"></div></div>
+  </div>
+  <div class="replay-player"><button type="button" id="r-play">Play</button><span class="replay-clock" id="r-clock">0:00</span><input type="range" id="r-seek" aria-label="Run clock" min="0" step="1" value="0"></div>
+  <svg id="r-chart" role="img" aria-label="Runs moving along their elevation profiles, with pace below"></svg>
+  <div class="replay-key"><span id="r-old"></span><i style="background:linear-gradient(90deg,#ee9a72,#7a2c0c)"></i><span id="r-new"></span></div>
+  <table class="replay-table" id="r-table"></table>
+</figure>
+
+<div class="replay-tip" id="replay-tip"></div>
+
+</div>
+
+<!--
   The forecast is a SIBLING of the summary containers, not a child of one.
   running.js hides every [data-viz-summary] block if summary.json fails to
   load, and forecast.json is published by a separate step that is allowed to
@@ -99,9 +138,6 @@ classes: wide
 <section id="forecast-section" class="viz-section" hidden>
 
 <h2>Forecast</h2>
-
-<p class="viz-figure-note" id="forecast-meta" style="margin-bottom:0.4em"></p>
-<p class="viz-figure-note" id="forecast-generated" style="margin-top:0;margin-bottom:1.4em"></p>
 
 <div class="viz-tiles">
   <div class="viz-tile">
@@ -135,7 +171,6 @@ classes: wide
     <p class="viz-figure-note">
       Models improvement as a log trend with strong initial improvement but diminishing returns. ARMA components represent the relationship between previous performances and the current performance. Multiple high performance days may predict a low performance recovery days; previous innovations are important for predicting performance. Distance and elevation are also included as predictors in this model.  
     </p>
-    <p class="viz-spec" id="spec-arma"></p>
   </div>
   <div class="viz-canvas-wrap is-tall">
     <canvas id="chart-forecast-arma" role="img" aria-label="Fan chart of observed pace, the fitted log trend, and a bootstrapped forecast with 80 and 95 percent intervals. Every value is in the data tables below."></canvas>
@@ -146,15 +181,15 @@ classes: wide
   </div>
   <div class="viz-figure-foot" id="fit-arma"></div>
   <details class="viz-table-toggle">
-    <summary>Show forecast table</summary>
+    <summary>Forecast table</summary>
     <div id="table-forecast-arma"></div>
   </details>
   <details class="viz-table-toggle">
-    <summary>Show observed and fitted values</summary>
+    <summary>Observed and fitted</summary>
     <div id="table-history-arma"></div>
   </details>
   <details class="viz-table-toggle">
-    <summary>Show the AIC order selection</summary>
+    <summary>AIC order selection</summary>
     <div id="table-order-grid"></div>
   </details>
 </figure>
@@ -168,7 +203,6 @@ classes: wide
     <p class="viz-figure-note">
       Instead of modeling fitness as a deterministic function of time, performance is modeled as a level of fitness, covariates, and a random white noise process. The level of fitness series is itself comprised of the previous level plus the pace of improvement and a white noise process; the pace of improvement is a moving average process. 
     </p>
-    <p class="viz-spec" id="spec-llt"></p>
   </div>
   <div class="viz-canvas-wrap is-tall">
     <canvas id="chart-forecast-llt" role="img" aria-label="Fan chart of observed pace, the smoothed stochastic trend, and a bootstrapped forecast with 80 and 95 percent intervals. Every value is in the data tables below."></canvas>
@@ -179,11 +213,11 @@ classes: wide
   </div>
   <div class="viz-figure-foot" id="fit-llt"></div>
   <details class="viz-table-toggle">
-    <summary>Show forecast table</summary>
+    <summary>Forecast table</summary>
     <div id="table-forecast-llt"></div>
   </details>
   <details class="viz-table-toggle">
-    <summary>Show observed and fitted values</summary>
+    <summary>Observed and fitted</summary>
     <div id="table-history-llt"></div>
   </details>
 </figure>
@@ -201,13 +235,6 @@ classes: wide
   </div>
   <div class="viz-matrix-stack" id="table-assumptions"></div>
 </figure>
-
-<p class="viz-footnote" style="margin-top:0">
-  The shaded ranges come from refitting each model many times on resampled data.
-  <span id="forecast-failures"></span>
-  The km/miles switch changes the charts and forecast tables, but the coefficients stay
-  in the units the models were fitted in.
-</p>
 
 </section>
 
@@ -255,13 +282,12 @@ classes: wide
 <figure class="viz-figure">
   <div class="viz-figure-head">
     <h3 class="viz-figure-title">Distance per week</h3>
-    <p class="viz-figure-note">Weeks with no activity are shown as gaps.</p>
   </div>
   <div class="viz-canvas-wrap">
     <canvas id="chart-weekly" role="img" aria-label="Bar chart of distance covered each week, split by sport. The same values are in the data table below."></canvas>
   </div>
   <details class="viz-table-toggle">
-    <summary>Show data table</summary>
+    <summary>Data</summary>
     <div id="table-weekly"></div>
   </details>
 </figure>
@@ -274,7 +300,7 @@ classes: wide
     <canvas id="chart-rolling" role="img" aria-label="Line chart of the seven-day rolling average of daily distance. The same values are in the data table below."></canvas>
   </div>
   <details class="viz-table-toggle">
-    <summary>Show data table</summary>
+    <summary>Data</summary>
     <div id="table-rolling"></div>
   </details>
 </figure>
@@ -291,7 +317,7 @@ classes: wide
     <canvas id="chart-sports" role="img" aria-label="Bar chart of total distance by sport. The same values are in the data table below."></canvas>
   </div>
   <details class="viz-table-toggle">
-    <summary>Show data table</summary>
+    <summary>Data</summary>
     <div id="table-sports"></div>
   </details>
 </figure>
@@ -304,7 +330,7 @@ classes: wide
     <canvas id="chart-weekday" role="img" aria-label="Bar chart of how many activities fall on each weekday. The same values are in the data table below."></canvas>
   </div>
   <details class="viz-table-toggle">
-    <summary>Show data table</summary>
+    <summary>Data</summary>
     <div id="table-weekday"></div>
   </details>
 </figure>
@@ -321,7 +347,7 @@ classes: wide
     <canvas id="chart-hour" role="img" aria-label="Bar chart of how many activities start in each hour of the day. The same values are in the data table below."></canvas>
   </div>
   <details class="viz-table-toggle">
-    <summary>Show data table</summary>
+    <summary>Data</summary>
     <div id="table-hour"></div>
   </details>
 </figure>
@@ -369,12 +395,9 @@ classes: wide
 </figure>
 
 <p class="viz-footnote">
-  Updated from Strava once a day by
-  <a href="https://github.com/klgorski/Strava-Analysis-Project">a small Python package</a>.
-  Only totals and averages end up here; routes, locations and profile details stay private.
-  The raw numbers are in
-  <a href="{{ '/assets/data/summary.json' | relative_url }}">summary.json</a> and
-  <a href="{{ '/assets/data/forecast.json' | relative_url }}">forecast.json</a>.
+  <a href="https://github.com/klgorski/Strava-Analysis-Project">Code</a> ·
+  <a href="{{ '/assets/data/summary.json' | relative_url }}">summary.json</a> ·
+  <a href="{{ '/assets/data/forecast.json' | relative_url }}">forecast.json</a>
 </p>
 
 </div>
@@ -382,5 +405,7 @@ classes: wide
 
 <script src="{{ '/assets/js/lib/chart.umd.min.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/viz-core.js' | relative_url }}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==" crossorigin="anonymous"></script>
 <script src="{{ '/assets/js/running.js' | relative_url }}" data-src="{{ '/assets/data/summary.json' | relative_url }}"></script>
 <script src="{{ '/assets/js/forecast.js' | relative_url }}" data-src="{{ '/assets/data/forecast.json' | relative_url }}"></script>
+<script src="{{ '/assets/js/replay.js' | relative_url }}" data-src="{{ '/assets/data/replay.json' | relative_url }}"></script>
