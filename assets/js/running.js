@@ -936,13 +936,20 @@
     var host = document.getElementById("table-sport-means");
     if (!host) return;
 
-    var listed = sports.slice();
+    // Swim, bike and run keep their own rows, variants such as TrailRun
+    // included. Everything else shares one, last.
+    function isTriathlon(sport) { return /(Swim|Ride|Run)$/.test(sport); }
+
+    var listed = sports.filter(isTriathlon);
     RESERVED_SPORTS.forEach(function (sport) {
       if (listed.indexOf(sport) === -1) listed.push(sport);
     });
+    if (sports.some(function (sport) { return !isTriathlon(sport); })) listed.push("Other");
 
     var body = listed.map(function (sport) {
-      var subset = scoped.filter(function (a) { return a.sport === sport; });
+      var subset = scoped.filter(function (a) {
+        return sport === "Other" ? !isTriathlon(a.sport) : a.sport === sport;
+      });
       if (!subset.length) {
         return "<tr class=\"is-absent\"><td>" + chip(sport) +
           "</td><td>0</td><td>–</td><td>–</td><td>–</td></tr>";
