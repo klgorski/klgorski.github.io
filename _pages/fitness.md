@@ -9,7 +9,7 @@ author_profile: false
 classes: wide
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/running.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/running.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="viz-root">
 
@@ -404,8 +404,8 @@ classes: wide
 </div>
 
 <script src="{{ '/assets/js/lib/chart.umd.min.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/viz-core.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/viz-core.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==" crossorigin="anonymous"></script>
-<script src="{{ '/assets/js/running.js' | relative_url }}" data-src="{{ '/assets/data/summary.json' | relative_url }}"></script>
-<script src="{{ '/assets/js/forecast.js' | relative_url }}" data-src="{{ '/assets/data/forecast.json' | relative_url }}"></script>
-<script src="{{ '/assets/js/replay.js' | relative_url }}" data-src="{{ '/assets/data/replay.json' | relative_url }}"></script>
+<script src="{{ '/assets/js/running.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-src="{{ '/assets/data/summary.json' | relative_url }}"></script>
+<script src="{{ '/assets/js/forecast.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-src="{{ '/assets/data/forecast.json' | relative_url }}"></script>
+<script src="{{ '/assets/js/replay.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-src="{{ '/assets/data/replay.json' | relative_url }}"></script>
