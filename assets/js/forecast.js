@@ -1,9 +1,10 @@
 /* Forecast charts.
  *
- * Reads assets/data/forecast.json, written by the same daily workflow that
- * writes summary.json. That file holds two fitted models of pace -- a log
- * trend with ARMA errors and a local linear trend -- each with a bootstrapped
- * forecast, and the estimated coefficients behind them.
+ * Reads assets/data/forecast_types.json, written each morning on Karl's own
+ * computer (forecast_publish.py) because the type of a run is read from its
+ * per-second streams. For each type of run it holds two fitted models of pace
+ * -- a log trend with ARMA errors and a local linear trend -- each with a
+ * bootstrapped forecast, and the estimated coefficients behind them.
  *
  * The page draws from those numbers rather than embedding pictures, so a new
  * run moves the fan the next morning with nothing to re-render. If the file is
@@ -27,7 +28,7 @@
   /* Formatting, escaping, the table builder and the chart chrome live in
      viz-core.js, which running.js loads too. Without it this section has
      nothing to draw with and simply stays hidden, as it does for a missing
-     or unreadable forecast.json. */
+     or unreadable forecast_types.json. */
   var core = window.VizCore;
   if (!core) return;
 
@@ -42,6 +43,7 @@
   var longDate = core.longDate;
 
   var C = {};
+  var book = null;
   var payload = null;
   // payload is assigned before the schema/shape checks run, so "assigned" is
   // not the same as "usable". renderAll() waits on this instead.
@@ -82,6 +84,11 @@
 
   function isPace() {
     return payload && payload.unit_kind === "pace_min_per_km";
+  }
+
+  /* Threshold sessions are judged on the pace of the reps, not the average. */
+  function ofReps() {
+    return payload.measure === "reps";
   }
 
   function responseUnit() {
@@ -295,7 +302,7 @@
               padding: 8,
               callback: function (v) { return isPace() ? clock(v) : v; },
             },
-            title: { display: true, text: unitLabel, color: C.muted, font: { size: 11 } },
+            title: { display: true, text: (ofReps() ? "Rep pace, " : "") + unitLabel, color: C.muted, font: { size: 11 } },
           },
         },
         plugins: {
@@ -473,6 +480,7 @@
     var arma = byKey("log_arma");
 
     var next = arma && arma.forecast[0];
+    setText("forecast-next-label", ofReps() ? "Next session, rep pace" : "Next session");
     if (next) {
       setText(
         "forecast-next",
@@ -507,8 +515,7 @@
     setText("forecast-sample", String(payload.n_observations));
     setText(
       "forecast-sample-meta",
-      esc(payload.sport_types.join("/").toLowerCase()) +
-      (payload.n_observations === 1 ? "" : "s")
+      esc(payload.label.toLowerCase()) + (payload.n_observations === 1 ? " run" : " runs")
     );
   }
 
@@ -591,6 +598,14 @@
     return name.slice(name.indexOf(".L") + 2);
   }
 
+  /* What the other workout types contribute: their own estimate of the shared
+     coefficients, with its variance widened by one over the weight. */
+  function priorSpec(symbol) {
+    if (!payload.borrowed || !payload.borrowed.weight) return "";
+    return "\\[ " + symbol + " \\sim N\\left(\\hat{b}_{\\text{other types}},\\; " +
+      num(1 / payload.borrowed.weight, 0) + "\\,\\hat{V}_{\\text{other types}}\\right) \\]";
+  }
+
   function armaSpec(model) {
     var p = model.order ? model.order.p : lagParams(model, "ar").length;
     var q = model.order ? model.order.q : lagParams(model, "ma").length;
@@ -598,7 +613,8 @@
     if (p) errors += " + \\sum_{i=1}^{" + p + "} \\phi_i u_{t-i}";
     if (q) errors += " + \\sum_{j=1}^{" + q + "} \\theta_j \\varepsilon_{t-j}";
     return "\\[ y_t = \\mu + \\beta \\log t + \\gamma' x_t + u_t, \\qquad " + errors +
-      ", \\qquad \\varepsilon_t \\sim \\mathrm{WN}(0, \\sigma^2) \\]";
+      ", \\qquad \\varepsilon_t \\sim \\mathrm{WN}(0, \\sigma^2) \\]" +
+      priorSpec("(\\beta, \\gamma)");
   }
 
   /* The mu in armaSpec() is the unconditional mean of the series, because the
@@ -648,7 +664,7 @@
       " y_t &= \\mu_t + \\gamma' x_t + \\varepsilon_t, & \\varepsilon_t &\\sim N(0, \\sigma^2_\\varepsilon) \\\\" +
       " \\mu_{t+1} &= \\mu_t + \\nu_t + \\eta_t, & \\eta_t &\\sim N(0, \\sigma^2_\\eta) \\\\" +
       " \\nu_{t+1} &= \\nu_t + \\zeta_t, & \\zeta_t &\\sim N(0, \\sigma^2_\\zeta)" +
-      " \\end{aligned} \\]";
+      " \\end{aligned} \\]" + priorSpec("\\gamma");
   }
 
   function lltFitted(model) {
@@ -954,10 +970,32 @@
       var button = event.target.closest("button[data-value]");
       if (!button || button.dataset.value === unit) return;
       unit = button.dataset.value;
-      // A click can land while forecast.json is still in flight. Record the
+      // A click can land while forecast_types.json is still in flight. Record the
       // choice either way; render only once there is something to render, and
       // start() re-reads the unit after the fetch so the first paint uses it.
       if (ready) renderAll();
+    });
+  }
+
+  function showType(kind) {
+    payload = book.types.filter(function (t) { return t.kind === kind; })[0];
+    var buttons = document.querySelectorAll("#forecast-kind button");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", String(buttons[i].dataset.value === kind));
+    }
+    renderAll();
+  }
+
+  /* The buttons come from the file, so a type appears once it has enough sessions. */
+  function bindTypes() {
+    var group = document.getElementById("forecast-kind");
+    if (!group) return;
+    group.innerHTML = book.types.map(function (t) {
+      return "<button type=\"button\" data-value=\"" + esc(t.kind) + "\">" + esc(t.label) + "</button>";
+    }).join("");
+    group.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-value]");
+      if (button && button.dataset.value !== payload.kind) showType(button.dataset.value);
     });
   }
 
@@ -983,18 +1021,21 @@
 
     core.loadJSON(DATA_URL)
       .then(function (json) {
-        payload = json;
-        if (payload.schema_version !== SCHEMA) {
-          return hide("schema " + payload.schema_version + ", this page reads " + SCHEMA + ".");
+        book = json;
+        if (book.schema_version !== SCHEMA) {
+          return hide("schema " + book.schema_version + ", this page reads " + SCHEMA + ".");
         }
-        if (!payload.models || !payload.models.length || !payload.observed || !payload.observed.length) {
+        if (!book.types || !book.types.length || !book.types.every(function (t) {
+          return t.models && t.models.length && t.observed && t.observed.length;
+        })) {
           return hide("no fitted models in the published file.");
         }
         section.hidden = false;
         ready = true;
         // Re-read in case the toggle was clicked while this was in flight.
         unit = currentUnit();
-        renderAll();
+        bindTypes();
+        showType(book.types[0].kind);
       })
       .catch(function (error) {
         hide("could not load (" + error.message + ").");

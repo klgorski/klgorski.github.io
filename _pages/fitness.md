@@ -131,7 +131,7 @@ classes: wide
 <!--
   The forecast is a SIBLING of the summary containers, not a child of one.
   running.js hides every [data-viz-summary] block if summary.json fails to
-  load, and forecast.json is published by a separate step that is allowed to
+  load, and forecast_types.json is published by a separate step that is allowed to
   fail on its own -- so nesting this inside one of them would mean a missing
   summary took down a forecast that had loaded perfectly well.
 -->
@@ -139,9 +139,13 @@ classes: wide
 
 <h2>Forecast</h2>
 
+<div class="viz-filters">
+  <div class="viz-filter-group"><span class="viz-filter-label" id="forecast-kind-label">Workout</span><div class="viz-segmented" id="forecast-kind" role="group" aria-labelledby="forecast-kind-label"></div></div>
+</div>
+
 <div class="viz-tiles">
   <div class="viz-tile">
-    <span class="viz-tile-label">Next session</span>
+    <span class="viz-tile-label" id="forecast-next-label">Next session</span>
     <span class="viz-tile-value" id="forecast-next">–</span>
     <span class="viz-tile-note" id="forecast-next-meta"></span>
   </div>
@@ -401,5 +405,5 @@ classes: wide
 <script src="{{ '/assets/js/viz-core.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==" crossorigin="anonymous"></script>
 <script src="{{ '/assets/js/running.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-src="{{ '/assets/data/summary.json' | relative_url }}"></script>
-<script src="{{ '/assets/js/forecast.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-src="{{ '/assets/data/forecast.json' | relative_url }}"></script>
+<script src="{{ '/assets/js/forecast.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-src="{{ '/assets/data/forecast_types.json' | relative_url }}"></script>
 <script src="{{ '/assets/js/replay.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-src="{{ '/assets/data/replay.json' | relative_url }}"></script>
