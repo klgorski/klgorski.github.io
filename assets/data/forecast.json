@@ -14,7 +14,7 @@
     "seed": 0,
     "steps": 6
   },
-  "generated_at": "2026-12-25T17:54:42+00:00",
+  "generated_at": "2026-12-26T16:56:04+00:00",
   "last_activity": "2026-12-24",
   "metric": "pace_min_per_km",
   "metric_label": "Pace (min/km)",
@@ -251,7 +251,7 @@
         {
           "boot_median": 6.063,
           "hi80": 6.5736,
-          "hi95": 6.836,
+          "hi95": 6.8359,
           "lo80": 5.661,
           "lo95": 5.3809,
           "mean": 6.0808,
@@ -308,21 +308,30 @@
           "selected": false
         },
         {
-          "aic": 79.062,
-          "bic": 96.7,
+          "aic": 79.083,
+          "bic": 96.721,
           "converged": true,
-          "delta": 2.153,
+          "delta": 2.174,
           "p": 1,
           "q": 2,
           "selected": false
         },
         {
-          "aic": 80.16,
-          "bic": 95.593,
+          "aic": 80.161,
+          "bic": 95.594,
           "converged": true,
           "delta": 3.251,
           "p": 1,
           "q": 1,
+          "selected": false
+        },
+        {
+          "aic": 80.3,
+          "bic": 102.347,
+          "converged": true,
+          "delta": 3.39,
+          "p": 3,
+          "q": 2,
           "selected": false
         },
         {
@@ -344,19 +353,19 @@
           "selected": false
         },
         {
-          "aic": 81.109,
-          "bic": 100.951,
+          "aic": 81.118,
+          "bic": 100.96,
           "converged": true,
-          "delta": 4.2,
+          "delta": 4.209,
           "p": 2,
           "q": 2,
           "selected": false
         },
         {
-          "aic": 81.424,
-          "bic": 99.062,
+          "aic": 81.374,
+          "bic": 99.011,
           "converged": true,
-          "delta": 4.515,
+          "delta": 4.464,
           "p": 2,
           "q": 1,
           "selected": false
@@ -371,56 +380,47 @@
           "selected": false
         },
         {
-          "aic": 82.201,
-          "bic": 104.248,
-          "converged": true,
-          "delta": 5.292,
-          "p": 3,
-          "q": 2,
-          "selected": false
-        },
-        {
           "aic": 82.246,
           "bic": 99.883,
           "converged": true,
-          "delta": 5.337,
+          "delta": 5.336,
           "p": 3,
           "q": 0,
           "selected": false
         },
         {
-          "aic": 83.706,
-          "bic": 105.753,
+          "aic": 83.832,
+          "bic": 103.674,
           "converged": true,
-          "delta": 6.797,
-          "p": 2,
-          "q": 3,
-          "selected": false
-        },
-        {
-          "aic": 83.768,
-          "bic": 108.02,
-          "converged": true,
-          "delta": 6.859,
-          "p": 3,
-          "q": 3,
-          "selected": false
-        },
-        {
-          "aic": 83.835,
-          "bic": 103.678,
-          "converged": true,
-          "delta": 6.926,
+          "delta": 6.922,
           "p": 3,
           "q": 1,
           "selected": false
         },
         {
-          "aic": 84.015,
-          "bic": 103.857,
+          "aic": 83.879,
+          "bic": 108.13,
           "converged": true,
-          "delta": 7.106,
+          "delta": 6.969,
+          "p": 3,
+          "q": 3,
+          "selected": false
+        },
+        {
+          "aic": 83.952,
+          "bic": 103.794,
+          "converged": true,
+          "delta": 7.043,
           "p": 1,
+          "q": 3,
+          "selected": false
+        },
+        {
+          "aic": 86.305,
+          "bic": 108.352,
+          "converged": true,
+          "delta": 9.396,
+          "p": 2,
           "q": 3,
           "selected": false
         }
@@ -538,7 +538,7 @@
             "detail": "skew 1.57, kurtosis 9.16",
             "group": "Normality of residuals",
             "p_value": 8.42e-29,
-            "statistic": 129.289,
+            "statistic": 129.288,
             "status": "fail",
             "test": "Jarque\u2013Bera"
           },
@@ -636,7 +636,7 @@
         5.9878,
         5.8431,
         6.0539,
-        5.8945,
+        5.8946,
         5.9284,
         6.0423,
         5.9376,
@@ -674,9 +674,9 @@
       "forecast": [
         {
           "boot_median": 6.2629,
-          "hi80": 6.8748,
+          "hi80": 6.8749,
           "hi95": 7.0489,
-          "lo80": 5.7593,
+          "lo80": 5.7594,
           "lo95": 5.453,
           "mean": 6.2901,
           "step": 1
@@ -684,16 +684,16 @@
         {
           "boot_median": 6.3215,
           "hi80": 6.8481,
-          "hi95": 7.1364,
-          "lo80": 5.7487,
-          "lo95": 5.4277,
+          "hi95": 7.1365,
+          "lo80": 5.7486,
+          "lo95": 5.4276,
           "mean": 6.3092,
           "step": 2
         },
         {
           "boot_median": 6.3247,
           "hi80": 6.8948,
-          "hi95": 7.1462,
+          "hi95": 7.1461,
           "lo80": 5.7149,
           "lo95": 5.4451,
           "mean": 6.3284,
@@ -701,8 +701,8 @@
         },
         {
           "boot_median": 6.3298,
-          "hi80": 6.9445,
-          "hi95": 7.2259,
+          "hi80": 6.9446,
+          "hi95": 7.2261,
           "lo80": 5.7585,
           "lo95": 5.4494,
           "mean": 6.3475,
@@ -710,17 +710,17 @@
         },
         {
           "boot_median": 6.3076,
-          "hi80": 6.9221,
+          "hi80": 6.9327,
           "hi95": 7.2975,
           "lo80": 5.6932,
-          "lo95": 5.4393,
+          "lo95": 5.4394,
           "mean": 6.3667,
           "step": 5
         },
         {
-          "boot_median": 6.3616,
-          "hi80": 6.9786,
-          "hi95": 7.305,
+          "boot_median": 6.3618,
+          "hi80": 6.9785,
+          "hi95": 7.3051,
           "lo80": 5.7368,
           "lo95": 5.4212,
           "mean": 6.3858,
@@ -742,7 +742,7 @@
           "name": "sigma2.irregular",
           "p_value": 9.16e-15,
           "std_err": 0.0209,
-          "z": 7.7505
+          "z": 7.7504
         },
         {
           "ci_lower": -0.0176,
