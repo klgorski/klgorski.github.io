@@ -1376,6 +1376,17 @@
       "speed_kmh": 0.0,
       "sport": "Ride",
       "time": "08:22"
+    },
+    {
+      "avg_heartrate": 151.6,
+      "date": "2026-12-26",
+      "distance_km": 8.557,
+      "elevation_m": 28.0,
+      "moving_time_min": 53.2,
+      "pace_min_per_km": 6.217,
+      "speed_kmh": 9.652,
+      "sport": "Run",
+      "time": "16:23"
     }
   ],
   "by_sport": {
@@ -1396,12 +1407,12 @@
       "moving_time_min": 2145.8
     },
     "Run": {
-      "avg_pace_min_per_km": 5.906,
-      "count": 67,
-      "distance_km": 283.17,
-      "elevation_m": 1829.0,
-      "moving_time_hours": 27.87,
-      "moving_time_min": 1672.3
+      "avg_pace_min_per_km": 5.915,
+      "count": 68,
+      "distance_km": 291.73,
+      "elevation_m": 1857.0,
+      "moving_time_hours": 28.76,
+      "moving_time_min": 1725.5
     },
     "Swim": {
       "avg_pace_min_per_km": 24.385,
@@ -1429,15 +1440,15 @@
     }
   },
   "first_day": "2025-09-11",
-  "generated_at": "2026-12-26T16:55:24+00:00",
-  "last_day": "2026-12-25",
+  "generated_at": "2026-12-27T17:27:25+00:00",
+  "last_day": "2026-12-26",
   "schema_version": 2,
   "totals": {
-    "avg_pace_min_per_km": 14.768,
-    "count": 130,
-    "distance_km": 329.28,
-    "elevation_m": 1983.4,
-    "moving_time_hours": 81.05,
-    "moving_time_min": 4863.0
+    "avg_pace_min_per_km": 14.552,
+    "count": 131,
+    "distance_km": 337.84,
+    "elevation_m": 2011.4,
+    "moving_time_hours": 81.94,
+    "moving_time_min": 4916.2
   }
 }
