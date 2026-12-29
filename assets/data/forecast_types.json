@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T22:17:04+00:00",
+ "generated_at": "2026-12-29T04:59:03+00:00",
  "min_sessions": 8,
  "schema_version": 1,
  "types": [
@@ -18,15 +18,15 @@
     "bootstrap_replicates": 500,
     "future_effort": {
      "distance_km": 9.052,
-     "total_elevation_gain": 69.0
+     "total_elevation_gain": 44.0
     },
     "seed": 0,
     "steps": 6
    },
-   "generated_at": "2026-12-25T22:17:03+00:00",
+   "generated_at": "2026-12-29T04:59:02+00:00",
    "kind": "long",
    "label": "Long",
-   "last_activity": "2026-12-19",
+   "last_activity": "2026-12-26",
    "measure": "average",
    "metric": "pace_min_per_km",
    "metric_label": "Pace (min/km)",
@@ -37,10 +37,10 @@
       "checks": [
        {
         "basis": "Unit root",
-        "detail": "0 lag(s) by AIC, 12 observations used",
+        "detail": "0 lag(s) by AIC, 13 observations used",
         "group": "Stationarity",
-        "p_value": 0.181,
-        "statistic": -2.272,
+        "p_value": 0.147,
+        "statistic": -2.38,
         "status": "fail",
         "test": "Augmented Dickey–Fuller"
        },
@@ -49,7 +49,7 @@
         "detail": "1 lag(s), Newey-West; p is greater than 0.1, at the edge of the lookup table",
         "group": "Stationarity",
         "p_value": 0.1,
-        "statistic": 0.121,
+        "statistic": 0.112,
         "status": "pass",
         "test": "KPSS"
        },
@@ -57,8 +57,8 @@
         "basis": "Unit root, robust to serial correlation",
         "detail": "Z-tau, 2 Newey-West lag(s)",
         "group": "Stationarity",
-        "p_value": 0.172,
-        "statistic": -2.299,
+        "p_value": 0.14,
+        "statistic": -2.407,
         "status": "fail",
         "test": "Phillips–Perron"
        },
@@ -66,8 +66,8 @@
         "basis": "Unit root, GLS-detrended",
         "detail": "GLS-demeaned, 0 lag(s) by AIC",
         "group": "Stationarity",
-        "p_value": 0.0174,
-        "statistic": -2.382,
+        "p_value": 0.0132,
+        "statistic": -2.483,
         "status": "pass",
         "test": "Elliott–Rothenberg–Stock"
        },
@@ -75,8 +75,8 @@
         "basis": "No autocorrelation to lag 2",
         "detail": "2 lag(s)",
         "group": "No residual autocorrelation",
-        "p_value": 0.437,
-        "statistic": 1.656,
+        "p_value": 0.408,
+        "statistic": 1.794,
         "status": "pass",
         "test": "Ljung–Box Q"
        },
@@ -84,26 +84,26 @@
         "basis": "No ARCH effects",
         "detail": "LM statistic, 2 lag(s)",
         "group": "Homoskedasticity",
-        "p_value": 0.565,
-        "statistic": 1.143,
+        "p_value": 0.709,
+        "statistic": 0.689,
         "status": "pass",
         "test": "Engle ARCH LM"
        },
        {
         "basis": "Normal residuals",
-        "detail": "skew -0.01, kurtosis 3.36",
+        "detail": "skew -0.00, kurtosis 3.58",
         "group": "Normality of residuals",
-        "p_value": 0.966,
-        "statistic": 0.07,
+        "p_value": 0.908,
+        "statistic": 0.194,
         "status": "pass",
         "test": "Jarque–Bera"
        },
        {
         "basis": "Normal residuals",
-        "detail": "W on 13 residuals",
+        "detail": "W on 14 residuals",
         "group": "Normality of residuals",
-        "p_value": 0.688,
-        "statistic": 0.956,
+        "p_value": 0.73,
+        "statistic": 0.96,
         "status": "pass",
         "test": "Shapiro–Wilk"
        },
@@ -118,19 +118,19 @@
        },
        {
         "basis": "Coefficients constant",
-        "detail": "sup|CUSUM| over 13 demeaned residuals, 5 estimated parameters",
+        "detail": "sup|CUSUM| over 14 demeaned residuals, 5 estimated parameters",
         "group": "Parameter stability",
-        "p_value": 0.764,
-        "statistic": 0.668,
+        "p_value": 0.75,
+        "statistic": 0.677,
         "status": "pass",
         "test": "CUSUM"
        },
        {
         "basis": "Criterion: max D < 4/n",
-        "detail": "largest at session 9 of 13; 0 over the 4/n = 0.308 threshold (auxiliary OLS on the model's mean function)",
+        "detail": "largest at session 9 of 14; 0 over the 4/n = 0.286 threshold (auxiliary OLS on the model's mean function)",
         "group": "No influential outliers",
         "p_value": null,
-        "statistic": 0.233,
+        "statistic": 0.255,
         "status": "pass",
         "test": "Cook's distance"
        }
@@ -143,95 +143,96 @@
       },
       "residuals": {
        "dropped_at_the_start": 0,
-       "n": 13,
+       "n": 14,
        "source": "standardised one-step-ahead forecast errors"
       }
      },
      "bootstrap_failures": 0,
      "fit": {
-      "aic": -2.926,
-      "bic": -0.101,
-      "loglik": 6.463
+      "aic": -4.945,
+      "bic": -1.75,
+      "loglik": 7.473
      },
      "fitted": [
       null,
-      6.0149,
-      6.0769,
-      5.9772,
-      6.0728,
-      6.2,
-      6.037,
-      6.1007,
-      6.1631,
-      6.0572,
-      6.2238,
-      6.2886,
-      6.3426
+      6.0156,
+      6.0776,
+      5.9781,
+      6.0722,
+      6.1997,
+      6.0368,
+      6.1006,
+      6.1618,
+      6.0678,
+      6.225,
+      6.2885,
+      6.3549,
+      6.192
      ],
      "fitted_label": "Fitted (one step ahead)",
      "forecast": [
       {
-       "boot_median": 6.2247,
-       "hi80": 6.4522,
-       "hi95": 6.6149,
-       "lo80": 6.0248,
-       "lo95": 5.8327,
-       "mean": 6.2193,
+       "boot_median": 6.2117,
+       "hi80": 6.4339,
+       "hi95": 6.5966,
+       "lo80": 6.0264,
+       "lo95": 5.8478,
+       "mean": 6.2215,
        "step": 1
       },
       {
-       "boot_median": 6.2283,
-       "hi80": 6.4736,
-       "hi95": 6.6233,
-       "lo80": 6.011,
-       "lo95": 5.8304,
-       "mean": 6.218,
+       "boot_median": 6.2231,
+       "hi80": 6.4589,
+       "hi95": 6.6009,
+       "lo80": 6.0123,
+       "lo95": 5.8359,
+       "mean": 6.2202,
        "step": 2
       },
       {
-       "boot_median": 6.2161,
-       "hi80": 6.4627,
-       "hi95": 6.6237,
-       "lo80": 5.9851,
-       "lo95": 5.839,
-       "mean": 6.2167,
+       "boot_median": 6.2225,
+       "hi80": 6.4708,
+       "hi95": 6.5954,
+       "lo80": 6.047,
+       "lo95": 5.8805,
+       "mean": 6.219,
        "step": 3
       },
       {
-       "boot_median": 6.2109,
-       "hi80": 6.4388,
-       "hi95": 6.6327,
-       "lo80": 5.9695,
-       "lo95": 5.8295,
-       "mean": 6.2156,
+       "boot_median": 6.2185,
+       "hi80": 6.4127,
+       "hi95": 6.5659,
+       "lo80": 6.0072,
+       "lo95": 5.856,
+       "mean": 6.2179,
        "step": 4
       },
       {
-       "boot_median": 6.222,
-       "hi80": 6.4506,
-       "hi95": 6.6358,
-       "lo80": 6.0249,
-       "lo95": 5.8743,
-       "mean": 6.2144,
+       "boot_median": 6.2382,
+       "hi80": 6.4578,
+       "hi95": 6.6058,
+       "lo80": 6.0106,
+       "lo95": 5.8497,
+       "mean": 6.2168,
        "step": 5
       },
       {
-       "boot_median": 6.2243,
-       "hi80": 6.4729,
-       "hi95": 6.6567,
-       "lo80": 5.9605,
-       "lo95": 5.8018,
-       "mean": 6.2134,
+       "boot_median": 6.2317,
+       "hi80": 6.4628,
+       "hi95": 6.5949,
+       "lo80": 6.0234,
+       "lo95": 5.8186,
+       "mean": 6.2157,
        "step": 6
       }
      ],
      "key": "log_arma",
      "label": "Log trend, ARMA(0,0) errors",
-     "level": 5.7334,
+     "level": 5.737,
      "ljung_box": {
       "lags": 2,
-      "p_value": 0.437,
-      "statistic": 1.656
+      "p_value": 0.408,
+      "statistic": 1.794
      },
      "order": {
       "p": 0,
@@ -239,62 +240,53 @@
      },
      "order_grid": [
       {
-       "aic": -2.926,
-       "bic": -0.101,
+       "aic": -4.945,
+       "bic": -1.75,
        "converged": true,
-       "delta": 0.039,
+       "delta": 0.895,
        "p": 0,
        "q": 0,
        "selected": true
       },
       {
-       "aic": -2.306,
-       "bic": 1.084,
+       "aic": -4.465,
+       "bic": -0.631,
        "converged": true,
-       "delta": 0.659,
+       "delta": 1.375,
        "p": 1,
        "q": 0,
        "selected": false
       },
       {
-       "aic": -2.206,
-       "bic": 1.183,
+       "aic": -4.354,
+       "bic": -0.52,
        "converged": true,
-       "delta": 0.759,
+       "delta": 1.486,
        "p": 0,
        "q": 1,
        "selected": false
       },
       {
-       "aic": -0.362,
-       "bic": 3.593,
+       "aic": -2.523,
+       "bic": 1.951,
        "converged": true,
-       "delta": 2.603,
+       "delta": 3.317,
        "p": 2,
        "q": 0,
        "selected": false
       },
       {
-       "aic": -0.326,
-       "bic": 3.629,
+       "aic": -2.486,
+       "bic": 1.987,
        "converged": true,
-       "delta": 2.639,
+       "delta": 3.354,
        "p": 1,
        "q": 1,
        "selected": false
       },
       {
-       "aic": 1.653,
-       "bic": 6.172,
-       "converged": true,
-       "delta": 4.618,
-       "p": 2,
-       "q": 1,
-       "selected": false
-      },
-      {
-       "aic": -2.965,
-       "bic": 2.119,
+       "aic": -5.84,
+       "bic": -0.089,
        "converged": false,
        "delta": 0.0,
        "p": 2,
@@ -302,69 +294,78 @@
        "selected": false
       },
       {
-       "aic": -1.708,
-       "bic": 2.246,
+       "aic": -3.925,
+       "bic": 0.548,
        "converged": false,
-       "delta": 1.257,
+       "delta": 1.915,
        "p": 0,
        "q": 2,
        "selected": false
       },
       {
-       "aic": -0.284,
-       "bic": 4.235,
+       "aic": -2.744,
+       "bic": 2.369,
        "converged": false,
-       "delta": 2.681,
+       "delta": 3.096,
        "p": 1,
        "q": 2,
+       "selected": false
+      },
+      {
+       "aic": -0.521,
+       "bic": 4.591,
+       "converged": false,
+       "delta": 5.319,
+       "p": 2,
+       "q": 1,
        "selected": false
       }
      ],
      "parameters": [
       {
-       "ci_lower": 4.8143,
-       "ci_upper": 6.6525,
-       "estimate": 5.7334,
+       "ci_lower": 4.8344,
+       "ci_upper": 6.6395,
+       "estimate": 5.737,
        "name": "intercept",
-       "p_value": 2.25e-34,
-       "std_err": 0.4689,
-       "z": 12.2263
+       "p_value": 1.25e-35,
+       "std_err": 0.4605,
+       "z": 12.4587
       },
       {
-       "ci_lower": -0.314,
-       "ci_upper": 0.2673,
-       "estimate": -0.0233,
+       "ci_lower": -0.3081,
+       "ci_upper": 0.2609,
+       "estimate": -0.0236,
        "name": "log_t",
-       "p_value": 0.875,
-       "std_err": 0.1483,
-       "z": -0.1573
+       "p_value": 0.871,
+       "std_err": 0.1451,
+       "z": -0.1626
       },
       {
-       "ci_lower": -0.0009,
-       "ci_upper": 0.127,
-       "estimate": 0.0631,
+       "ci_lower": 0.0039,
+       "ci_upper": 0.1262,
+       "estimate": 0.0651,
        "name": "distance_km",
-       "p_value": 0.0531,
-       "std_err": 0.0326,
-       "z": 1.9339
+       "p_value": 0.0371,
+       "std_err": 0.0312,
+       "z": 2.0849
       },
       {
-       "ci_lower": -0.0053,
-       "ci_upper": 0.0057,
-       "estimate": 0.0002,
+       "ci_lower": -0.0048,
+       "ci_upper": 0.0047,
+       "estimate": -0.0001,
        "name": "total_elevation_gain",
-       "p_value": 0.944,
-       "std_err": 0.0028,
-       "z": 0.0708
+       "p_value": 0.973,
+       "std_err": 0.0024,
+       "z": -0.0336
       },
       {
-       "ci_lower": 0.0046,
-       "ci_upper": 0.0372,
-       "estimate": 0.0209,
+       "ci_lower": 0.0049,
+       "ci_upper": 0.0341,
+       "estimate": 0.0195,
        "name": "sigma2",
-       "p_value": 0.012,
-       "std_err": 0.0083,
-       "z": 2.5112
+       "p_value": 0.00901,
+       "std_err": 0.0075,
+       "z": 2.6118
       }
      ],
      "selected_by": "AIC",
@@ -376,10 +377,10 @@
       "checks": [
        {
         "basis": "Unit root",
-        "detail": "0 lag(s) by AIC, 10 observations used",
+        "detail": "0 lag(s) by AIC, 11 observations used",
         "group": "Stationarity",
-        "p_value": 0.0183,
-        "statistic": -3.23,
+        "p_value": 0.0113,
+        "statistic": -3.39,
         "status": "pass",
         "test": "Augmented Dickey–Fuller"
        },
@@ -388,7 +389,7 @@
         "detail": "0 lag(s), Newey-West; p is greater than 0.1, at the edge of the lookup table",
         "group": "Stationarity",
         "p_value": 0.1,
-        "statistic": 0.143,
+        "statistic": 0.121,
         "status": "pass",
         "test": "KPSS"
        },
@@ -396,8 +397,8 @@
         "basis": "Unit root, robust to serial correlation",
         "detail": "Z-tau, 2 Newey-West lag(s)",
         "group": "Stationarity",
-        "p_value": 0.0186,
-        "statistic": -3.225,
+        "p_value": 0.0114,
+        "statistic": -3.386,
         "status": "pass",
         "test": "Phillips–Perron"
        },
@@ -405,8 +406,8 @@
         "basis": "Unit root, GLS-detrended",
         "detail": "GLS-demeaned, 0 lag(s) by AIC",
         "group": "Stationarity",
-        "p_value": 0.000825,
-        "statistic": -3.368,
+        "p_value": 0.000508,
+        "statistic": -3.506,
         "status": "pass",
         "test": "Elliott–Rothenberg–Stock"
        },
@@ -414,8 +415,8 @@
         "basis": "No autocorrelation to lag 2",
         "detail": "2 lag(s)",
         "group": "No residual autocorrelation",
-        "p_value": 0.9,
-        "statistic": 0.21,
+        "p_value": 0.92,
+        "statistic": 0.167,
         "status": "pass",
         "test": "Ljung–Box Q"
        },
@@ -423,26 +424,26 @@
         "basis": "No ARCH effects",
         "detail": "LM statistic, 2 lag(s)",
         "group": "Homoskedasticity",
-        "p_value": 0.301,
-        "statistic": 2.402,
+        "p_value": 0.514,
+        "statistic": 1.333,
         "status": "pass",
         "test": "Engle ARCH LM"
        },
        {
         "basis": "Normal residuals",
-        "detail": "skew -0.37, kurtosis 2.36",
+        "detail": "skew -0.39, kurtosis 2.65",
         "group": "Normality of residuals",
-        "p_value": 0.805,
-        "statistic": 0.433,
+        "p_value": 0.837,
+        "statistic": 0.357,
         "status": "pass",
         "test": "Jarque–Bera"
        },
        {
         "basis": "Normal residuals",
-        "detail": "W on 11 residuals",
+        "detail": "W on 12 residuals",
         "group": "Normality of residuals",
-        "p_value": 0.765,
-        "statistic": 0.959,
+        "p_value": 0.78,
+        "statistic": 0.96,
         "status": "pass",
         "test": "Shapiro–Wilk"
        },
@@ -457,114 +458,115 @@
        },
        {
         "basis": "Coefficients constant",
-        "detail": "sup|CUSUM| over 11 demeaned residuals, 5 estimated parameters",
+        "detail": "sup|CUSUM| over 12 demeaned residuals, 5 estimated parameters",
         "group": "Parameter stability",
-        "p_value": 0.873,
-        "statistic": 0.593,
+        "p_value": 0.875,
+        "statistic": 0.592,
         "status": "pass",
         "test": "CUSUM"
        },
        {
         "basis": "Criterion: max D < 4/n",
-        "detail": "largest at session 9 of 13; 0 over the 4/n = 0.308 threshold (auxiliary OLS on the model's mean function)",
+        "detail": "largest at session 9 of 14; 1 over the 4/n = 0.286 threshold (auxiliary OLS on the model's mean function)",
         "group": "No influential outliers",
         "p_value": null,
-        "statistic": 0.279,
-        "status": "pass",
+        "statistic": 0.293,
+        "status": "fail",
         "test": "Cook's distance"
        }
       ],
       "counts": {
-       "fail": 0,
+       "fail": 1,
        "not applicable": 1,
        "not run": 0,
-       "pass": 10
+       "pass": 9
       },
       "residuals": {
        "dropped_at_the_start": 2,
-       "n": 11,
+       "n": 12,
        "source": "standardised one-step-ahead forecast errors"
       }
      },
      "bootstrap_failures": 0,
      "final_state": {
-      "level": 5.8406,
-      "slope": 0.0128
+      "level": 5.7635,
+      "slope": 0.00777
      },
      "fit": {
-      "aic": 5.966,
-      "bic": 8.79,
-      "loglik": 2.017
+      "aic": 4.413,
+      "bic": 7.608,
+      "loglik": 2.793
      },
      "fitted": [
-      5.9517,
-      5.9938,
-      6.1816,
-      6.0966,
-      6.284,
-      6.17,
-      5.9657,
-      5.9812,
-      5.9242,
-      5.9679,
-      6.2867,
-      6.3582,
-      6.3806
+      5.9532,
+      5.9964,
+      6.1806,
+      6.0948,
+      6.2759,
+      6.1763,
+      5.9644,
+      5.9808,
+      5.9323,
+      5.9663,
+      6.2831,
+      6.3554,
+      6.3761,
+      6.2237
      ],
      "fitted_label": "Smoothed trend + effort",
      "forecast": [
       {
-       "boot_median": 6.3274,
-       "hi80": 6.6204,
-       "hi95": 6.794,
-       "lo80": 6.0531,
-       "lo95": 5.8963,
-       "mean": 6.319,
+       "boot_median": 6.2596,
+       "hi80": 6.4697,
+       "hi95": 6.5998,
+       "lo80": 6.0758,
+       "lo95": 5.9194,
+       "mean": 6.2673,
        "step": 1
       },
       {
-       "boot_median": 6.3352,
-       "hi80": 6.7395,
-       "hi95": 6.9641,
-       "lo80": 6.028,
-       "lo95": 5.7697,
-       "mean": 6.3318,
+       "boot_median": 6.2644,
+       "hi80": 6.5433,
+       "hi95": 6.7124,
+       "lo80": 6.0081,
+       "lo95": 5.8622,
+       "mean": 6.2751,
        "step": 2
       },
       {
-       "boot_median": 6.3541,
-       "hi80": 6.8692,
-       "hi95": 7.1116,
-       "lo80": 5.9693,
-       "lo95": 5.7172,
-       "mean": 6.3446,
+       "boot_median": 6.2758,
+       "hi80": 6.6272,
+       "hi95": 6.8228,
+       "lo80": 5.9522,
+       "lo95": 5.7238,
+       "mean": 6.2828,
        "step": 3
       },
       {
-       "boot_median": 6.3588,
-       "hi80": 6.9921,
-       "hi95": 7.2654,
-       "lo80": 5.919,
-       "lo95": 5.5351,
-       "mean": 6.3574,
+       "boot_median": 6.2847,
+       "hi80": 6.7176,
+       "hi95": 6.9654,
+       "lo80": 5.8628,
+       "lo95": 5.591,
+       "mean": 6.2906,
        "step": 4
       },
       {
-       "boot_median": 6.3545,
-       "hi80": 7.1007,
-       "hi95": 7.4921,
-       "lo80": 5.9093,
-       "lo95": 5.3998,
-       "mean": 6.3702,
+       "boot_median": 6.2819,
+       "hi80": 6.8102,
+       "hi95": 7.1176,
+       "lo80": 5.8267,
+       "lo95": 5.5394,
+       "mean": 6.2984,
        "step": 5
       },
       {
-       "boot_median": 6.3882,
-       "hi80": 7.2318,
-       "hi95": 7.7497,
-       "lo80": 5.8631,
-       "lo95": 5.2768,
-       "mean": 6.383,
+       "boot_median": 6.291,
+       "hi80": 6.9051,
+       "hi95": 7.2805,
+       "lo80": 5.7562,
+       "lo95": 5.3493,
+       "mean": 6.3061,
        "step": 6
       }
      ],
@@ -572,27 +574,27 @@
      "label": "Local linear trend",
      "ljung_box": {
       "lags": 2,
-      "p_value": 0.9,
-      "statistic": 0.21
+      "p_value": 0.92,
+      "statistic": 0.167
      },
      "parameters": [
       {
-       "ci_lower": -0.012,
-       "ci_upper": 0.0236,
+       "ci_lower": -0.0105,
+       "ci_upper": 0.0221,
        "estimate": 0.0058,
        "name": "sigma2.irregular",
-       "p_value": 0.523,
-       "std_err": 0.0091,
-       "z": 0.6394
+       "p_value": 0.485,
+       "std_err": 0.0083,
+       "z": 0.6983
       },
       {
-       "ci_lower": -0.0161,
-       "ci_upper": 0.0565,
-       "estimate": 0.0202,
+       "ci_lower": -0.0142,
+       "ci_upper": 0.0496,
+       "estimate": 0.0177,
        "name": "sigma2.level",
-       "p_value": 0.275,
-       "std_err": 0.0185,
-       "z": 1.0916
+       "p_value": 0.278,
+       "std_err": 0.0163,
+       "z": 1.0846
       },
       {
        "ci_lower": null,
@@ -604,29 +606,29 @@
        "z": null
       },
       {
-       "ci_lower": -0.0487,
-       "ci_upper": 0.1406,
-       "estimate": 0.0459,
+       "ci_lower": -0.0299,
+       "ci_upper": 0.1332,
+       "estimate": 0.0517,
        "name": "beta.distance_km",
-       "p_value": 0.341,
-       "std_err": 0.0483,
-       "z": 0.9516
+       "p_value": 0.214,
+       "std_err": 0.0416,
+       "z": 1.2423
       },
       {
-       "ci_lower": -0.0046,
-       "ci_upper": 0.0061,
-       "estimate": 0.0007,
+       "ci_lower": -0.0045,
+       "ci_upper": 0.0058,
+       "estimate": 0.0006,
        "name": "beta.total_elevation_gain",
-       "p_value": 0.792,
-       "std_err": 0.0027,
-       "z": 0.2633
+       "p_value": 0.808,
+       "std_err": 0.0026,
+       "z": 0.2433
       }
      ],
      "selected_by": null,
      "specification": "y_t = level_t + gamma'x_t + eps_t;  level_{t+1} = level_t + slope_t + eta_t;  slope_{t+1} = slope_t + zeta_t"
     }
    ],
-   "n_observations": 13,
+   "n_observations": 14,
    "observed": [
     {
      "date": "2026-09-20",
@@ -718,6 +720,13 @@
      "elevation_m": 44.0,
      "step": 13,
      "value": 6.3779
+    },
+    {
+     "date": "2026-12-26",
+     "distance_km": 8.557,
+     "elevation_m": 28.0,
+     "step": 14,
+     "value": 6.217
     }
    ],
    "regressors": [
@@ -730,11 +739,11 @@
    ],
    "time_index": "activity",
    "unit_kind": "pace_min_per_km",
-   "warning": "Fitted to 13 activities. Below about 30 the AIC ordering, the ARMA coefficients and the state-space variances are all weakly identified. Read the intervals, not the point estimates."
+   "warning": "Fitted to 14 activities. Below about 30 the AIC ordering, the ARMA coefficients and the state-space variances are all weakly identified. Read the intervals, not the point estimates."
   },
   {
    "borrowed": {
-    "sessions": 53,
+    "sessions": 54,
     "weight": 0.1
    },
    "dropped_for_missing_values": 0,
@@ -752,7 +761,7 @@
     "seed": 0,
     "steps": 6
    },
-   "generated_at": "2026-12-25T22:17:00+00:00",
+   "generated_at": "2026-12-29T04:58:58+00:00",
    "kind": "easy",
    "label": "Easy",
    "last_activity": "2026-12-24",
@@ -768,8 +777,8 @@
         "basis": "Unit root",
         "detail": "0 lag(s) by AIC, 13 observations used",
         "group": "Stationarity",
-        "p_value": 0.00915,
-        "statistic": -3.457,
+        "p_value": 0.00905,
+        "statistic": -3.461,
         "status": "pass",
         "test": "Augmented Dickey–Fuller"
        },
@@ -786,8 +795,8 @@
         "basis": "Unit root, robust to serial correlation",
         "detail": "Z-tau, 2 Newey-West lag(s)",
         "group": "Stationarity",
-        "p_value": 0.0091,
-        "statistic": -3.459,
+        "p_value": 0.009,
+        "statistic": -3.463,
         "status": "pass",
         "test": "Phillips–Perron"
        },
@@ -795,8 +804,8 @@
         "basis": "Unit root, GLS-detrended",
         "detail": "GLS-demeaned, 0 lag(s) by AIC",
         "group": "Stationarity",
-        "p_value": 0.000766,
-        "statistic": -3.39,
+        "p_value": 0.000756,
+        "statistic": -3.393,
         "status": "pass",
         "test": "Elliott–Rothenberg–Stock"
        },
@@ -804,8 +813,8 @@
         "basis": "No autocorrelation to lag 2",
         "detail": "2 lag(s)",
         "group": "No residual autocorrelation",
-        "p_value": 0.98,
-        "statistic": 0.04,
+        "p_value": 0.982,
+        "statistic": 0.037,
         "status": "pass",
         "test": "Ljung–Box Q"
        },
@@ -814,16 +823,16 @@
         "detail": "LM statistic, 2 lag(s)",
         "group": "Homoskedasticity",
         "p_value": 0.0824,
-        "statistic": 4.992,
+        "statistic": 4.991,
         "status": "pass",
         "test": "Engle ARCH LM"
        },
        {
         "basis": "Normal residuals",
-        "detail": "skew 0.56, kurtosis 2.79",
+        "detail": "skew 0.57, kurtosis 2.79",
         "group": "Normality of residuals",
-        "p_value": 0.682,
-        "statistic": 0.767,
+        "p_value": 0.679,
+        "statistic": 0.774,
         "status": "pass",
         "test": "Jarque–Bera"
        },
@@ -831,8 +840,8 @@
         "basis": "Normal residuals",
         "detail": "W on 14 residuals",
         "group": "Normality of residuals",
-        "p_value": 0.13,
-        "statistic": 0.904,
+        "p_value": 0.126,
+        "statistic": 0.903,
         "status": "pass",
         "test": "Shapiro–Wilk"
        },
@@ -849,8 +858,8 @@
         "basis": "Coefficients constant",
         "detail": "sup|CUSUM| over 14 demeaned residuals, 5 estimated parameters",
         "group": "Parameter stability",
-        "p_value": 0.909,
-        "statistic": 0.563,
+        "p_value": 0.907,
+        "statistic": 0.565,
         "status": "pass",
         "test": "CUSUM"
        },
@@ -878,90 +887,90 @@
      },
      "bootstrap_failures": 0,
      "fit": {
-      "aic": 13.79,
-      "bic": 16.985,
-      "loglik": -1.895
+      "aic": 13.807,
+      "bic": 17.002,
+      "loglik": -1.903
      },
      "fitted": [
       null,
-      6.2389,
-      6.254,
-      6.2549,
-      6.259,
-      6.2648,
-      6.2608,
+      6.238,
+      6.2535,
+      6.255,
+      6.2595,
+      6.2646,
+      6.2609,
       6.2671,
-      6.2902,
+      6.29,
       6.2888,
-      6.2774,
-      6.2977,
-      6.2711,
-      6.3015
+      6.2766,
+      6.3003,
+      6.2692,
+      6.3035
      ],
      "fitted_label": "Fitted (one step ahead)",
      "forecast": [
       {
-       "boot_median": 6.2161,
-       "hi80": 6.7513,
-       "hi95": 6.9534,
-       "lo80": 5.9215,
-       "lo95": 5.7205,
-       "mean": 6.2892,
+       "boot_median": 6.2132,
+       "hi80": 6.7477,
+       "hi95": 6.9511,
+       "lo80": 5.9226,
+       "lo95": 5.7206,
+       "mean": 6.2887,
        "step": 1
       },
       {
-       "boot_median": 6.2244,
-       "hi80": 6.8071,
-       "hi95": 6.9857,
-       "lo80": 5.9305,
-       "lo95": 5.6722,
-       "mean": 6.2914,
+       "boot_median": 6.2228,
+       "hi80": 6.8054,
+       "hi95": 6.9823,
+       "lo80": 5.9306,
+       "lo95": 5.6717,
+       "mean": 6.291,
        "step": 2
       },
       {
-       "boot_median": 6.2133,
-       "hi80": 6.777,
-       "hi95": 6.929,
-       "lo80": 5.8531,
-       "lo95": 5.6625,
-       "mean": 6.2936,
+       "boot_median": 6.2128,
+       "hi80": 6.7772,
+       "hi95": 6.9273,
+       "lo80": 5.853,
+       "lo95": 5.6622,
+       "mean": 6.2932,
        "step": 3
       },
       {
-       "boot_median": 6.2088,
-       "hi80": 6.798,
-       "hi95": 6.9654,
-       "lo80": 5.9026,
-       "lo95": 5.6379,
-       "mean": 6.2956,
+       "boot_median": 6.2084,
+       "hi80": 6.797,
+       "hi95": 6.9636,
+       "lo80": 5.9004,
+       "lo95": 5.6393,
+       "mean": 6.2953,
        "step": 4
       },
       {
-       "boot_median": 6.2387,
-       "hi80": 6.8415,
-       "hi95": 7.0049,
-       "lo80": 5.9394,
-       "lo95": 5.6989,
-       "mean": 6.2976,
+       "boot_median": 6.2381,
+       "hi80": 6.8383,
+       "hi95": 7.0038,
+       "lo80": 5.94,
+       "lo95": 5.6979,
+       "mean": 6.2973,
        "step": 5
       },
       {
-       "boot_median": 6.2465,
-       "hi80": 6.8297,
-       "hi95": 6.9987,
-       "lo80": 5.9458,
-       "lo95": 5.7609,
-       "mean": 6.2996,
+       "boot_median": 6.2454,
+       "hi80": 6.8281,
+       "hi95": 6.9962,
+       "lo80": 5.9461,
+       "lo95": 5.7591,
+       "mean": 6.2992,
        "step": 6
       }
      ],
      "key": "log_arma",
      "label": "Log trend, ARMA(0,0) errors",
-     "level": 6.0673,
+     "level": 6.0629,
      "ljung_box": {
       "lags": 2,
-      "p_value": 0.98,
-      "statistic": 0.04
+      "p_value": 0.982,
+      "statistic": 0.037
      },
      "order": {
       "p": 0,
@@ -969,8 +978,8 @@
      },
      "order_grid": [
       {
-       "aic": 13.79,
-       "bic": 16.985,
+       "aic": 13.807,
+       "bic": 17.002,
        "converged": true,
        "delta": 0.0,
        "p": 0,
@@ -978,73 +987,73 @@
        "selected": true
       },
       {
-       "aic": 15.759,
-       "bic": 19.593,
-       "converged": true,
-       "delta": 1.969,
-       "p": 0,
-       "q": 1,
-       "selected": false
-      },
-      {
-       "aic": 15.76,
-       "bic": 19.595,
+       "aic": 15.778,
+       "bic": 19.612,
        "converged": true,
        "delta": 1.971,
+       "p": 0,
+       "q": 1,
+       "selected": false
+      },
+      {
+       "aic": 15.779,
+       "bic": 19.613,
+       "converged": true,
+       "delta": 1.972,
        "p": 1,
        "q": 0,
        "selected": false
       },
       {
-       "aic": 17.749,
-       "bic": 22.222,
+       "aic": 17.769,
+       "bic": 22.243,
        "converged": true,
-       "delta": 3.959,
+       "delta": 3.962,
        "p": 2,
        "q": 0,
        "selected": false
       },
       {
-       "aic": 16.712,
-       "bic": 21.185,
+       "aic": 16.752,
+       "bic": 21.226,
        "converged": false,
-       "delta": 2.923,
+       "delta": 2.946,
        "p": 0,
        "q": 2,
        "selected": false
       },
       {
-       "aic": 16.863,
-       "bic": 21.336,
+       "aic": 16.883,
+       "bic": 21.356,
        "converged": false,
-       "delta": 3.073,
+       "delta": 3.076,
        "p": 1,
        "q": 1,
        "selected": false
       },
       {
-       "aic": 18.758,
-       "bic": 23.87,
+       "aic": 17.917,
+       "bic": 23.03,
        "converged": false,
-       "delta": 4.968,
-       "p": 2,
-       "q": 1,
-       "selected": false
-      },
-      {
-       "aic": 18.783,
-       "bic": 23.895,
-       "converged": false,
-       "delta": 4.993,
+       "delta": 4.111,
        "p": 1,
        "q": 2,
        "selected": false
       },
       {
-       "aic": 20.463,
-       "bic": 26.215,
+       "aic": 18.777,
+       "bic": 23.889,
        "converged": false,
-       "delta": 6.674,
+       "delta": 4.97,
+       "p": 2,
+       "q": 1,
+       "selected": false
+      },
+      {
+       "aic": 20.132,
+       "bic": 25.883,
+       "converged": false,
+       "delta": 6.325,
        "p": 2,
        "q": 2,
        "selected": false
@@ -1052,49 +1061,49 @@
      ],
      "parameters": [
       {
-       "ci_lower": 5.093,
-       "ci_upper": 7.0417,
-       "estimate": 6.0673,
+       "ci_lower": 5.0974,
+       "ci_upper": 7.0283,
+       "estimate": 6.0629,
        "name": "intercept",
-       "p_value": 2.93e-34,
-       "std_err": 0.4971,
-       "z": 12.2048
+       "p_value": 8.15e-35,
+       "std_err": 0.4926,
+       "z": 12.3086
       },
       {
-       "ci_lower": -0.1982,
-       "ci_upper": 0.3051,
-       "estimate": 0.0535,
+       "ci_lower": -0.1955,
+       "ci_upper": 0.3036,
+       "estimate": 0.0541,
        "name": "log_t",
-       "p_value": 0.677,
-       "std_err": 0.1284,
-       "z": 0.4163
+       "p_value": 0.671,
+       "std_err": 0.1273,
+       "z": 0.4248
       },
       {
-       "ci_lower": -0.104,
-       "ci_upper": 0.1136,
-       "estimate": 0.0048,
+       "ci_lower": -0.1008,
+       "ci_upper": 0.1125,
+       "estimate": 0.0058,
        "name": "distance_km",
-       "p_value": 0.931,
-       "std_err": 0.0555,
-       "z": 0.0861
+       "p_value": 0.914,
+       "std_err": 0.0544,
+       "z": 0.1075
       },
       {
-       "ci_lower": -0.011,
-       "ci_upper": 0.0092,
-       "estimate": -0.0009,
+       "ci_lower": -0.0107,
+       "ci_upper": 0.0088,
+       "estimate": -0.001,
        "name": "total_elevation_gain",
-       "p_value": 0.863,
-       "std_err": 0.0051,
-       "z": -0.172
+       "p_value": 0.847,
+       "std_err": 0.005,
+       "z": -0.1929
       },
       {
        "ci_lower": 0.0177,
-       "ci_upper": 0.1292,
-       "estimate": 0.0735,
+       "ci_upper": 0.1294,
+       "estimate": 0.0736,
        "name": "sigma2",
-       "p_value": 0.0098,
-       "std_err": 0.0284,
-       "z": 2.5829
+       "p_value": 0.00979,
+       "std_err": 0.0285,
+       "z": 2.583
       }
      ],
      "selected_by": "AIC",
@@ -1108,8 +1117,8 @@
         "basis": "Unit root",
         "detail": "0 lag(s) by AIC, 11 observations used",
         "group": "Stationarity",
-        "p_value": 0.0123,
-        "statistic": -3.363,
+        "p_value": 0.0121,
+        "statistic": -3.367,
         "status": "pass",
         "test": "Augmented Dickey–Fuller"
        },
@@ -1118,7 +1127,7 @@
         "detail": "1 lag(s), Newey-West; p is greater than 0.1, at the edge of the lookup table",
         "group": "Stationarity",
         "p_value": 0.1,
-        "statistic": 0.083,
+        "statistic": 0.084,
         "status": "pass",
         "test": "KPSS"
        },
@@ -1126,8 +1135,8 @@
         "basis": "Unit root, robust to serial correlation",
         "detail": "Z-tau, 2 Newey-West lag(s)",
         "group": "Stationarity",
-        "p_value": 0.0122,
-        "statistic": -3.364,
+        "p_value": 0.0121,
+        "statistic": -3.368,
         "status": "pass",
         "test": "Phillips–Perron"
        },
@@ -1135,8 +1144,8 @@
         "basis": "Unit root, GLS-detrended",
         "detail": "GLS-demeaned, 0 lag(s) by AIC",
         "group": "Stationarity",
-        "p_value": 0.00046,
-        "statistic": -3.534,
+        "p_value": 0.000453,
+        "statistic": -3.538,
         "status": "pass",
         "test": "Elliott–Rothenberg–Stock"
        },
@@ -1144,8 +1153,8 @@
         "basis": "No autocorrelation to lag 2",
         "detail": "2 lag(s)",
         "group": "No residual autocorrelation",
-        "p_value": 0.901,
-        "statistic": 0.208,
+        "p_value": 0.9,
+        "statistic": 0.21,
         "status": "pass",
         "test": "Ljung–Box Q"
        },
@@ -1153,8 +1162,8 @@
         "basis": "No ARCH effects",
         "detail": "LM statistic, 2 lag(s)",
         "group": "Homoskedasticity",
-        "p_value": 0.722,
-        "statistic": 0.651,
+        "p_value": 0.724,
+        "statistic": 0.647,
         "status": "pass",
         "test": "Engle ARCH LM"
        },
@@ -1162,8 +1171,8 @@
         "basis": "Normal residuals",
         "detail": "skew 0.63, kurtosis 2.28",
         "group": "Normality of residuals",
-        "p_value": 0.594,
-        "statistic": 1.043,
+        "p_value": 0.593,
+        "statistic": 1.046,
         "status": "pass",
         "test": "Jarque–Bera"
        },
@@ -1171,7 +1180,7 @@
         "basis": "Normal residuals",
         "detail": "W on 12 residuals",
         "group": "Normality of residuals",
-        "p_value": 0.234,
+        "p_value": 0.231,
         "statistic": 0.913,
         "status": "pass",
         "test": "Shapiro–Wilk"
@@ -1218,84 +1227,84 @@
      },
      "bootstrap_failures": 0,
      "final_state": {
-      "level": 6.2584,
-      "slope": -0.01593
+      "level": 6.2563,
+      "slope": -0.01599
      },
      "fit": {
-      "aic": 22.059,
-      "bic": 25.255,
-      "loglik": -6.03
+      "aic": 22.071,
+      "bic": 25.266,
+      "loglik": -6.035
      },
      "fitted": [
-      6.452,
-      6.3669,
+      6.4519,
+      6.3667,
       6.3087,
-      6.3378,
-      6.228,
+      6.3379,
+      6.2284,
       6.159,
-      6.0698,
-      6.1139,
-      6.2142,
+      6.0701,
+      6.114,
+      6.214,
       6.289,
-      6.388,
-      6.3212,
-      6.257,
-      6.2547
+      6.3871,
+      6.3228,
+      6.2552,
+      6.2556
      ],
      "fitted_label": "Smoothed trend + effort",
      "forecast": [
       {
-       "boot_median": 6.2435,
-       "hi80": 6.612,
-       "hi95": 6.8774,
-       "lo80": 5.8227,
-       "lo95": 5.5514,
-       "mean": 6.2343,
+       "boot_median": 6.2404,
+       "hi80": 6.6105,
+       "hi95": 6.8765,
+       "lo80": 5.8237,
+       "lo95": 5.5474,
+       "mean": 6.2332,
        "step": 1
       },
       {
-       "boot_median": 6.2014,
-       "hi80": 6.6745,
-       "hi95": 6.9661,
-       "lo80": 5.772,
-       "lo95": 5.4373,
-       "mean": 6.2184,
+       "boot_median": 6.1968,
+       "hi80": 6.6718,
+       "hi95": 6.9561,
+       "lo80": 5.7705,
+       "lo95": 5.4314,
+       "mean": 6.2172,
        "step": 2
       },
       {
-       "boot_median": 6.1995,
-       "hi80": 6.7267,
-       "hi95": 7.0204,
-       "lo80": 5.6699,
-       "lo95": 5.1678,
-       "mean": 6.2025,
+       "boot_median": 6.1997,
+       "hi80": 6.727,
+       "hi95": 7.0183,
+       "lo80": 5.6711,
+       "lo95": 5.1574,
+       "mean": 6.2012,
        "step": 3
       },
       {
-       "boot_median": 6.2167,
-       "hi80": 6.7843,
-       "hi95": 7.295,
-       "lo80": 5.5636,
-       "lo95": 4.9813,
-       "mean": 6.1865,
+       "boot_median": 6.2124,
+       "hi80": 6.7827,
+       "hi95": 7.2863,
+       "lo80": 5.5524,
+       "lo95": 4.9805,
+       "mean": 6.1852,
        "step": 4
       },
       {
-       "boot_median": 6.1882,
-       "hi80": 6.8899,
-       "hi95": 7.3492,
-       "lo80": 5.4654,
-       "lo95": 4.8695,
-       "mean": 6.1706,
+       "boot_median": 6.1776,
+       "hi80": 6.892,
+       "hi95": 7.3491,
+       "lo80": 5.463,
+       "lo95": 4.8371,
+       "mean": 6.1692,
        "step": 5
       },
       {
-       "boot_median": 6.151,
-       "hi80": 6.9777,
-       "hi95": 7.519,
-       "lo80": 5.2629,
-       "lo95": 4.5457,
-       "mean": 6.1547,
+       "boot_median": 6.1446,
+       "hi80": 6.9723,
+       "hi95": 7.5144,
+       "lo80": 5.2785,
+       "lo95": 4.5409,
+       "mean": 6.1532,
        "step": 6
       }
      ],
@@ -1303,27 +1312,27 @@
      "label": "Local linear trend",
      "ljung_box": {
       "lags": 2,
-      "p_value": 0.901,
-      "statistic": 0.208
+      "p_value": 0.9,
+      "statistic": 0.21
      },
      "parameters": [
       {
-       "ci_lower": -0.022,
+       "ci_lower": -0.0219,
        "ci_upper": 0.1375,
        "estimate": 0.0578,
        "name": "sigma2.irregular",
-       "p_value": 0.156,
+       "p_value": 0.155,
        "std_err": 0.0407,
-       "z": 1.4187
+       "z": 1.4217
       },
       {
-       "ci_lower": -0.0658,
-       "ci_upper": 0.113,
+       "ci_lower": -0.0656,
+       "ci_upper": 0.1128,
        "estimate": 0.0236,
        "name": "sigma2.level",
-       "p_value": 0.605,
-       "std_err": 0.0456,
-       "z": 0.5179
+       "p_value": 0.604,
+       "std_err": 0.0455,
+       "z": 0.5189
       },
       {
        "ci_lower": null,
@@ -1335,22 +1344,22 @@
        "z": null
       },
       {
-       "ci_lower": -0.1072,
-       "ci_upper": 0.1086,
-       "estimate": 0.0007,
+       "ci_lower": -0.1046,
+       "ci_upper": 0.1078,
+       "estimate": 0.0016,
        "name": "beta.distance_km",
-       "p_value": 0.99,
-       "std_err": 0.055,
-       "z": 0.013
+       "p_value": 0.977,
+       "std_err": 0.0542,
+       "z": 0.0291
       },
       {
-       "ci_lower": -0.011,
-       "ci_upper": 0.01,
-       "estimate": -0.0005,
+       "ci_lower": -0.0106,
+       "ci_upper": 0.0095,
+       "estimate": -0.0006,
        "name": "beta.total_elevation_gain",
-       "p_value": 0.925,
-       "std_err": 0.0053,
-       "z": -0.0939
+       "p_value": 0.913,
+       "std_err": 0.0051,
+       "z": -0.109
       }
      ],
      "selected_by": null,
@@ -1472,7 +1481,7 @@
   },
   {
    "borrowed": {
-    "sessions": 44,
+    "sessions": 45,
     "weight": 0.1
    },
    "dropped_for_missing_values": 0,
@@ -1490,7 +1499,7 @@
     "seed": 0,
     "steps": 6
    },
-   "generated_at": "2026-12-25T22:17:01+00:00",
+   "generated_at": "2026-12-29T04:58:58+00:00",
    "kind": "threshold",
    "label": "Threshold",
    "last_activity": "2026-12-15",
@@ -1506,8 +1515,8 @@
         "basis": "Unit root",
         "detail": "0 lag(s) by AIC, 22 observations used",
         "group": "Stationarity",
-        "p_value": 0.000852,
-        "statistic": -4.133,
+        "p_value": 0.000864,
+        "statistic": -4.13,
         "status": "pass",
         "test": "Augmented Dickey–Fuller"
        },
@@ -1516,7 +1525,7 @@
         "detail": "1 lag(s), Newey-West; p is greater than 0.1, at the edge of the lookup table",
         "group": "Stationarity",
         "p_value": 0.1,
-        "statistic": 0.155,
+        "statistic": 0.156,
         "status": "pass",
         "test": "KPSS"
        },
@@ -1524,8 +1533,8 @@
         "basis": "Unit root, robust to serial correlation",
         "detail": "Z-tau, 4 Newey-West lag(s)",
         "group": "Stationarity",
-        "p_value": 0.000777,
-        "statistic": -4.158,
+        "p_value": 0.000789,
+        "statistic": -4.153,
         "status": "pass",
         "test": "Phillips–Perron"
        },
@@ -1533,8 +1542,8 @@
         "basis": "Unit root, GLS-detrended",
         "detail": "GLS-demeaned, 0 lag(s) by AIC",
         "group": "Stationarity",
-        "p_value": 0.00151,
-        "statistic": -3.191,
+        "p_value": 0.00154,
+        "statistic": -3.184,
         "status": "pass",
         "test": "Elliott–Rothenberg–Stock"
        },
@@ -1542,8 +1551,8 @@
         "basis": "No autocorrelation to lag 4",
         "detail": "4 lag(s)",
         "group": "No residual autocorrelation",
-        "p_value": 0.828,
-        "statistic": 1.492,
+        "p_value": 0.825,
+        "statistic": 1.509,
         "status": "pass",
         "test": "Ljung–Box Q"
        },
@@ -1551,17 +1560,17 @@
         "basis": "No ARCH effects",
         "detail": "LM statistic, 4 lag(s)",
         "group": "Homoskedasticity",
-        "p_value": 0.696,
-        "statistic": 2.218,
+        "p_value": 0.701,
+        "statistic": 2.191,
         "status": "pass",
         "test": "Engle ARCH LM"
        },
        {
         "basis": "Normal residuals",
-        "detail": "skew -0.41, kurtosis 2.84",
+        "detail": "skew -0.41, kurtosis 2.85",
         "group": "Normality of residuals",
-        "p_value": 0.716,
-        "statistic": 0.668,
+        "p_value": 0.714,
+        "statistic": 0.673,
         "status": "pass",
         "test": "Jarque–Bera"
        },
@@ -1569,7 +1578,7 @@
         "basis": "Normal residuals",
         "detail": "W on 23 residuals",
         "group": "Normality of residuals",
-        "p_value": 0.601,
+        "p_value": 0.6,
         "statistic": 0.966,
         "status": "pass",
         "test": "Shapiro–Wilk"
@@ -1587,8 +1596,8 @@
         "basis": "Coefficients constant",
         "detail": "sup|CUSUM| over 23 demeaned residuals, 5 estimated parameters",
         "group": "Parameter stability",
-        "p_value": 0.703,
-        "statistic": 0.705,
+        "p_value": 0.698,
+        "statistic": 0.708,
         "status": "pass",
         "test": "CUSUM"
        },
@@ -1616,99 +1625,99 @@
      },
      "bootstrap_failures": 0,
      "fit": {
-      "aic": -22.638,
-      "bic": -16.96,
-      "loglik": 16.319
+      "aic": -22.578,
+      "bic": -16.901,
+      "loglik": 16.289
      },
      "fitted": [
       null,
       4.9603,
-      4.966,
-      5.0451,
-      5.0497,
+      4.9665,
+      5.0448,
+      5.0495,
       5.0143,
-      5.0462,
-      5.0609,
-      5.0603,
-      5.0586,
-      5.0934,
-      5.1035,
-      5.1379,
-      5.0165,
-      5.1425,
-      5.1735,
-      5.126,
-      5.1104,
+      5.0461,
+      5.0608,
+      5.06,
+      5.0588,
+      5.093,
+      5.1031,
+      5.1373,
+      5.017,
+      5.1419,
+      5.1727,
+      5.1258,
+      5.1103,
       5.1678,
-      5.1224,
-      5.1216,
-      5.1665,
-      5.0778
+      5.123,
+      5.1223,
+      5.1662,
+      5.0791
      ],
      "fitted_label": "Fitted (one step ahead)",
      "forecast": [
       {
-       "boot_median": 5.1578,
-       "hi80": 5.3419,
-       "hi95": 5.4109,
-       "lo80": 4.9961,
-       "lo95": 4.8703,
-       "mean": 5.1598,
+       "boot_median": 5.1618,
+       "hi80": 5.3456,
+       "hi95": 5.4145,
+       "lo80": 4.9994,
+       "lo95": 4.8755,
+       "mean": 5.1627,
        "step": 1
       },
       {
-       "boot_median": 5.1856,
-       "hi80": 5.3661,
-       "hi95": 5.4277,
-       "lo80": 4.9898,
-       "lo95": 4.8705,
-       "mean": 5.1692,
+       "boot_median": 5.1883,
+       "hi80": 5.3702,
+       "hi95": 5.4306,
+       "lo80": 4.9918,
+       "lo95": 4.8734,
+       "mean": 5.1719,
        "step": 2
       },
       {
-       "boot_median": 5.1926,
-       "hi80": 5.3496,
-       "hi95": 5.4314,
-       "lo80": 4.9778,
-       "lo95": 4.862,
-       "mean": 5.1782,
+       "boot_median": 5.1952,
+       "hi80": 5.3511,
+       "hi95": 5.4338,
+       "lo80": 4.9796,
+       "lo95": 4.8637,
+       "mean": 5.1807,
        "step": 3
       },
       {
-       "boot_median": 5.1995,
-       "hi80": 5.354,
-       "hi95": 5.4174,
-       "lo80": 5.0153,
-       "lo95": 4.8839,
-       "mean": 5.1867,
+       "boot_median": 5.2019,
+       "hi80": 5.3574,
+       "hi95": 5.4199,
+       "lo80": 5.0186,
+       "lo95": 4.8869,
+       "mean": 5.1891,
        "step": 4
       },
       {
-       "boot_median": 5.1897,
-       "hi80": 5.3724,
-       "hi95": 5.4557,
-       "lo80": 4.9977,
-       "lo95": 4.8887,
-       "mean": 5.1948,
+       "boot_median": 5.1928,
+       "hi80": 5.373,
+       "hi95": 5.4573,
+       "lo80": 5.0014,
+       "lo95": 4.8906,
+       "mean": 5.197,
        "step": 5
       },
       {
-       "boot_median": 5.208,
-       "hi80": 5.3941,
-       "hi95": 5.455,
-       "lo80": 5.0255,
-       "lo95": 4.8787,
-       "mean": 5.2025,
+       "boot_median": 5.2095,
+       "hi80": 5.3957,
+       "hi95": 5.4577,
+       "lo80": 5.0268,
+       "lo95": 4.8799,
+       "mean": 5.2046,
        "step": 6
       }
      ],
      "key": "log_arma",
      "label": "Log trend, ARMA(0,0) errors",
-     "level": 4.8036,
+     "level": 4.8041,
      "ljung_box": {
       "lags": 4,
-      "p_value": 0.828,
-      "statistic": 1.492
+      "p_value": 0.825,
+      "statistic": 1.509
      },
      "order": {
       "p": 0,
@@ -1716,8 +1725,8 @@
      },
      "order_grid": [
       {
-       "aic": -22.638,
-       "bic": -16.96,
+       "aic": -22.578,
+       "bic": -16.901,
        "converged": true,
        "delta": 0.0,
        "p": 0,
@@ -1725,136 +1734,136 @@
        "selected": true
       },
       {
-       "aic": -22.22,
-       "bic": -15.407,
+       "aic": -22.183,
+       "bic": -15.37,
        "converged": true,
-       "delta": 0.417,
+       "delta": 0.395,
        "p": 1,
        "q": 0,
        "selected": false
       },
       {
-       "aic": -21.829,
-       "bic": -15.016,
+       "aic": -21.784,
+       "bic": -14.971,
        "converged": true,
-       "delta": 0.809,
+       "delta": 0.794,
        "p": 0,
        "q": 1,
        "selected": false
       },
       {
-       "aic": -20.664,
-       "bic": -12.716,
+       "aic": -20.625,
+       "bic": -12.677,
        "converged": true,
-       "delta": 1.974,
+       "delta": 1.953,
        "p": 0,
        "q": 2,
        "selected": false
       },
       {
-       "aic": -20.409,
-       "bic": -12.461,
+       "aic": -20.376,
+       "bic": -12.428,
        "converged": true,
-       "delta": 2.228,
+       "delta": 2.202,
        "p": 2,
        "q": 0,
        "selected": false
       },
       {
-       "aic": -20.317,
-       "bic": -12.369,
+       "aic": -20.283,
+       "bic": -12.335,
        "converged": true,
-       "delta": 2.32,
+       "delta": 2.295,
        "p": 1,
        "q": 1,
        "selected": false
       },
       {
-       "aic": -19.034,
-       "bic": -9.95,
+       "aic": -19.003,
+       "bic": -9.919,
        "converged": true,
-       "delta": 3.604,
+       "delta": 3.575,
        "p": 2,
        "q": 1,
        "selected": false
       },
       {
-       "aic": -18.917,
-       "bic": -9.833,
+       "aic": -18.882,
+       "bic": -9.799,
        "converged": true,
-       "delta": 3.721,
+       "delta": 3.696,
        "p": 1,
        "q": 2,
        "selected": false
       },
       {
-       "aic": -18.67,
-       "bic": -9.586,
+       "aic": -18.632,
+       "bic": -9.548,
        "converged": true,
-       "delta": 3.968,
+       "delta": 3.946,
        "p": 0,
        "q": 3,
        "selected": false
       },
       {
-       "aic": -18.665,
-       "bic": -9.581,
+       "aic": -18.627,
+       "bic": -9.543,
        "converged": true,
-       "delta": 3.973,
+       "delta": 3.951,
        "p": 3,
        "q": 0,
        "selected": false
       },
       {
-       "aic": -17.047,
-       "bic": -6.828,
+       "aic": -17.016,
+       "bic": -6.796,
        "converged": true,
-       "delta": 5.591,
+       "delta": 5.563,
        "p": 2,
        "q": 2,
        "selected": false
       },
       {
-       "aic": -14.607,
-       "bic": -3.252,
+       "aic": -17.013,
+       "bic": -6.794,
        "converged": true,
-       "delta": 8.031,
-       "p": 3,
-       "q": 2,
-       "selected": false
-      },
-      {
-       "aic": -18.466,
-       "bic": -8.247,
-       "converged": false,
-       "delta": 4.171,
+       "delta": 5.565,
        "p": 3,
        "q": 1,
        "selected": false
       },
       {
-       "aic": -17.46,
-       "bic": -7.241,
-       "converged": false,
-       "delta": 5.178,
+       "aic": -16.636,
+       "bic": -6.416,
+       "converged": true,
+       "delta": 5.943,
        "p": 1,
        "q": 3,
        "selected": false
       },
       {
-       "aic": -17.454,
-       "bic": -6.099,
+       "aic": -16.632,
+       "bic": -5.277,
+       "converged": true,
+       "delta": 5.946,
+       "p": 3,
+       "q": 2,
+       "selected": false
+      },
+      {
+       "aic": -17.408,
+       "bic": -6.053,
        "converged": false,
-       "delta": 5.183,
+       "delta": 5.17,
        "p": 2,
        "q": 3,
        "selected": false
       },
       {
-       "aic": -15.619,
-       "bic": -3.129,
+       "aic": -15.576,
+       "bic": -3.085,
        "converged": false,
-       "delta": 7.018,
+       "delta": 7.002,
        "p": 3,
        "q": 3,
        "selected": false
@@ -1862,49 +1871,49 @@
      ],
      "parameters": [
       {
-       "ci_lower": 4.5645,
-       "ci_upper": 5.0426,
-       "estimate": 4.8036,
+       "ci_lower": 4.5652,
+       "ci_upper": 5.0431,
+       "estimate": 4.8041,
        "name": "intercept",
        "p_value": 0.0,
-       "std_err": 0.122,
-       "z": 39.387
+       "std_err": 0.1219,
+       "z": 39.4072
       },
       {
-       "ci_lower": 0.0473,
-       "ci_upper": 0.284,
-       "estimate": 0.1656,
+       "ci_lower": 0.0466,
+       "ci_upper": 0.2829,
+       "estimate": 0.1647,
        "name": "log_t",
-       "p_value": 0.00607,
-       "std_err": 0.0604,
-       "z": 2.7438
+       "p_value": 0.00628,
+       "std_err": 0.0603,
+       "z": 2.733
       },
       {
-       "ci_lower": -0.1443,
-       "ci_upper": 0.0086,
-       "estimate": -0.0679,
+       "ci_lower": -0.1434,
+       "ci_upper": 0.0092,
+       "estimate": -0.0671,
        "name": "distance_km",
-       "p_value": 0.0819,
-       "std_err": 0.039,
-       "z": -1.7399
+       "p_value": 0.0846,
+       "std_err": 0.0389,
+       "z": -1.7245
       },
       {
        "ci_lower": -0.0031,
        "ci_upper": 0.0049,
        "estimate": 0.0009,
        "name": "total_elevation_gain",
-       "p_value": 0.651,
+       "p_value": 0.659,
        "std_err": 0.002,
-       "z": 0.4521
+       "z": 0.4408
       },
       {
        "ci_lower": 0.0056,
        "ci_upper": 0.0212,
        "estimate": 0.0134,
        "name": "sigma2",
-       "p_value": 0.000763,
+       "p_value": 0.000768,
        "std_err": 0.004,
-       "z": 3.3659
+       "z": 3.3641
       }
      ],
      "selected_by": "AIC",
@@ -1918,8 +1927,8 @@
         "basis": "Unit root",
         "detail": "0 lag(s) by AIC, 20 observations used",
         "group": "Stationarity",
-        "p_value": 0.000267,
-        "statistic": -4.426,
+        "p_value": 0.000266,
+        "statistic": -4.427,
         "status": "pass",
         "test": "Augmented Dickey–Fuller"
        },
@@ -1928,7 +1937,7 @@
         "detail": "0 lag(s), Newey-West; p is greater than 0.1, at the edge of the lookup table",
         "group": "Stationarity",
         "p_value": 0.1,
-        "statistic": 0.305,
+        "statistic": 0.304,
         "status": "pass",
         "test": "KPSS"
        },
@@ -1937,7 +1946,7 @@
         "detail": "Z-tau, 4 Newey-West lag(s)",
         "group": "Stationarity",
         "p_value": 0.000258,
-        "statistic": -4.434,
+        "statistic": -4.435,
         "status": "pass",
         "test": "Phillips–Perron"
        },
@@ -1945,8 +1954,8 @@
         "basis": "Unit root, GLS-detrended",
         "detail": "GLS-demeaned, 0 lag(s) by AIC",
         "group": "Stationarity",
-        "p_value": 9.85e-06,
-        "statistic": -4.521,
+        "p_value": 9.81e-06,
+        "statistic": -4.522,
         "status": "pass",
         "test": "Elliott–Rothenberg–Stock"
        },
@@ -1954,8 +1963,8 @@
         "basis": "No autocorrelation to lag 4",
         "detail": "4 lag(s)",
         "group": "No residual autocorrelation",
-        "p_value": 0.788,
-        "statistic": 1.717,
+        "p_value": 0.789,
+        "statistic": 1.71,
         "status": "pass",
         "test": "Ljung–Box Q"
        },
@@ -1963,17 +1972,17 @@
         "basis": "No ARCH effects",
         "detail": "LM statistic, 4 lag(s)",
         "group": "Homoskedasticity",
-        "p_value": 0.358,
-        "statistic": 4.371,
+        "p_value": 0.361,
+        "statistic": 4.35,
         "status": "pass",
         "test": "Engle ARCH LM"
        },
        {
         "basis": "Normal residuals",
-        "detail": "skew -0.56, kurtosis 2.41",
+        "detail": "skew -0.56, kurtosis 2.42",
         "group": "Normality of residuals",
-        "p_value": 0.499,
-        "statistic": 1.392,
+        "p_value": 0.497,
+        "statistic": 1.399,
         "status": "pass",
         "test": "Jarque–Bera"
        },
@@ -1981,8 +1990,8 @@
         "basis": "Normal residuals",
         "detail": "W on 21 residuals",
         "group": "Normality of residuals",
-        "p_value": 0.293,
-        "statistic": 0.947,
+        "p_value": 0.291,
+        "statistic": 0.946,
         "status": "pass",
         "test": "Shapiro–Wilk"
        },
@@ -1999,7 +2008,7 @@
         "basis": "Coefficients constant",
         "detail": "sup|CUSUM| over 21 demeaned residuals, 5 estimated parameters",
         "group": "Parameter stability",
-        "p_value": 0.474,
+        "p_value": 0.475,
         "statistic": 0.844,
         "status": "pass",
         "test": "CUSUM"
@@ -2028,93 +2037,93 @@
      },
      "bootstrap_failures": 0,
      "final_state": {
-      "level": 5.2241,
-      "slope": 0.01022
+      "level": 5.222,
+      "slope": 0.01008
      },
      "fit": {
-      "aic": -14.822,
-      "bic": -9.144,
-      "loglik": 12.411
+      "aic": -14.807,
+      "bic": -9.129,
+      "loglik": 12.403
      },
      "fitted": [
-      4.7546,
-      4.8416,
-      4.9289,
-      5.0057,
-      5.0624,
-      5.0781,
+      4.7547,
+      4.8415,
+      4.9291,
+      5.0055,
+      5.0623,
+      5.0782,
       5.119,
       5.152,
       5.1454,
-      5.1677,
-      5.1465,
+      5.1679,
+      5.1464,
       5.1476,
-      5.168,
-      5.0985,
-      5.1558,
-      5.1465,
-      5.0816,
-      5.0527,
+      5.1678,
+      5.0989,
+      5.1556,
+      5.1461,
+      5.0817,
+      5.0528,
       5.1107,
-      5.0971,
-      5.0976,
-      5.0742,
-      5.0966
+      5.0972,
+      5.0977,
+      5.0738,
+      5.0968
      ],
      "fitted_label": "Smoothed trend + effort",
      "forecast": [
       {
-       "boot_median": 5.1343,
-       "hi80": 5.2899,
-       "hi95": 5.3734,
-       "lo80": 4.9945,
-       "lo95": 4.9143,
-       "mean": 5.1276,
+       "boot_median": 5.1347,
+       "hi80": 5.2903,
+       "hi95": 5.3727,
+       "lo80": 4.994,
+       "lo95": 4.9135,
+       "mean": 5.1273,
        "step": 1
       },
       {
-       "boot_median": 5.1629,
-       "hi80": 5.3493,
-       "hi95": 5.4503,
-       "lo80": 4.9561,
-       "lo95": 4.8689,
-       "mean": 5.1378,
+       "boot_median": 5.1619,
+       "hi80": 5.3485,
+       "hi95": 5.4475,
+       "lo80": 4.9556,
+       "lo95": 4.8682,
+       "mean": 5.1374,
        "step": 2
       },
       {
-       "boot_median": 5.164,
-       "hi80": 5.3731,
-       "hi95": 5.4951,
-       "lo80": 4.9505,
-       "lo95": 4.8185,
-       "mean": 5.148,
+       "boot_median": 5.1626,
+       "hi80": 5.3716,
+       "hi95": 5.4931,
+       "lo80": 4.9497,
+       "lo95": 4.8197,
+       "mean": 5.1475,
        "step": 3
       },
       {
-       "boot_median": 5.1714,
-       "hi80": 5.4339,
-       "hi95": 5.5995,
-       "lo80": 4.9123,
-       "lo95": 4.7931,
-       "mean": 5.1583,
+       "boot_median": 5.1703,
+       "hi80": 5.434,
+       "hi95": 5.5988,
+       "lo80": 4.9094,
+       "lo95": 4.7939,
+       "mean": 5.1575,
        "step": 4
       },
       {
-       "boot_median": 5.1898,
-       "hi80": 5.4918,
-       "hi95": 5.7078,
-       "lo80": 4.8717,
-       "lo95": 4.7165,
-       "mean": 5.1685,
+       "boot_median": 5.1893,
+       "hi80": 5.4902,
+       "hi95": 5.7093,
+       "lo80": 4.8721,
+       "lo95": 4.7193,
+       "mean": 5.1676,
        "step": 5
       },
       {
-       "boot_median": 5.1872,
-       "hi80": 5.5276,
-       "hi95": 5.8179,
-       "lo80": 4.8225,
-       "lo95": 4.6341,
-       "mean": 5.1787,
+       "boot_median": 5.1852,
+       "hi80": 5.5271,
+       "hi95": 5.8122,
+       "lo80": 4.8214,
+       "lo95": 4.6367,
+       "mean": 5.1777,
        "step": 6
       }
      ],
@@ -2122,8 +2131,8 @@
      "label": "Local linear trend",
      "ljung_box": {
       "lags": 4,
-      "p_value": 0.788,
-      "statistic": 1.717
+      "p_value": 0.789,
+      "statistic": 1.71
      },
      "parameters": [
       {
@@ -2132,8 +2141,8 @@
        "estimate": 0.0081,
        "name": "sigma2.irregular",
        "p_value": 0.0046,
-       "std_err": 0.0028,
-       "z": 2.8338
+       "std_err": 0.0029,
+       "z": 2.8337
       },
       {
        "ci_lower": null,
@@ -2151,25 +2160,25 @@
        "name": "sigma2.trend",
        "p_value": 0.366,
        "std_err": 0.0004,
-       "z": 0.9044
+       "z": 0.9042
       },
       {
-       "ci_lower": -0.0949,
-       "ci_upper": 0.0526,
-       "estimate": -0.0211,
+       "ci_lower": -0.0942,
+       "ci_upper": 0.0527,
+       "estimate": -0.0208,
        "name": "beta.distance_km",
-       "p_value": 0.574,
-       "std_err": 0.0376,
-       "z": -0.5617
+       "p_value": 0.58,
+       "std_err": 0.0375,
+       "z": -0.5537
       },
       {
        "ci_lower": -0.0045,
        "ci_upper": 0.0027,
        "estimate": -0.0009,
        "name": "beta.total_elevation_gain",
-       "p_value": 0.618,
+       "p_value": 0.613,
        "std_err": 0.0018,
-       "z": -0.499
+       "z": -0.5061
       }
      ],
      "selected_by": null,
