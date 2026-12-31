@@ -14,7 +14,7 @@
     "seed": 0,
     "steps": 6
   },
-  "generated_at": "2026-12-30T18:38:09+00:00",
+  "generated_at": "2026-12-31T18:55:35+00:00",
   "last_activity": "2026-12-29",
   "metric": "pace_min_per_km",
   "metric_label": "Pace (min/km)",
@@ -295,7 +295,7 @@
           "aic": 79.278,
           "bic": 92.683,
           "converged": true,
-          "delta": 1.671,
+          "delta": 1.672,
           "p": 0,
           "q": 1,
           "selected": false
@@ -310,10 +310,10 @@
           "selected": false
         },
         {
-          "aic": 79.814,
-          "bic": 97.687,
+          "aic": 79.806,
+          "bic": 97.679,
           "converged": true,
-          "delta": 2.208,
+          "delta": 2.199,
           "p": 1,
           "q": 2,
           "selected": false
@@ -338,27 +338,27 @@
         },
         {
           "aic": 81.05,
-          "bic": 96.688,
+          "bic": 96.689,
           "converged": true,
-          "delta": 3.443,
+          "delta": 3.444,
           "p": 1,
           "q": 1,
           "selected": false
         },
         {
-          "aic": 82.465,
-          "bic": 104.806,
+          "aic": 82.294,
+          "bic": 104.635,
           "converged": true,
-          "delta": 4.858,
+          "delta": 4.687,
           "p": 3,
           "q": 2,
           "selected": false
         },
         {
-          "aic": 82.664,
-          "bic": 100.537,
+          "aic": 82.689,
+          "bic": 100.562,
           "converged": true,
-          "delta": 5.058,
+          "delta": 5.082,
           "p": 2,
           "q": 1,
           "selected": false
@@ -382,46 +382,46 @@
           "selected": false
         },
         {
-          "aic": 84.197,
-          "bic": 108.772,
+          "aic": 84.358,
+          "bic": 104.465,
           "converged": true,
-          "delta": 6.591,
-          "p": 3,
-          "q": 3,
-          "selected": false
-        },
-        {
-          "aic": 84.266,
-          "bic": 104.373,
-          "converged": true,
-          "delta": 6.66,
+          "delta": 6.751,
           "p": 2,
           "q": 2,
           "selected": false
         },
         {
-          "aic": 84.474,
-          "bic": 104.581,
-          "converged": true,
-          "delta": 6.868,
+          "aic": 84.494,
+          "bic": 104.601,
+          "converged": false,
+          "delta": 6.887,
           "p": 3,
           "q": 1,
           "selected": false
         },
         {
-          "aic": 84.696,
-          "bic": 104.803,
+          "aic": 84.528,
+          "bic": 109.103,
+          "converged": false,
+          "delta": 6.922,
+          "p": 3,
+          "q": 3,
+          "selected": false
+        },
+        {
+          "aic": 84.586,
+          "bic": 104.693,
           "converged": true,
-          "delta": 7.09,
+          "delta": 6.979,
           "p": 1,
           "q": 3,
           "selected": false
         },
         {
-          "aic": 86.305,
-          "bic": 108.647,
+          "aic": 86.413,
+          "bic": 108.754,
           "converged": true,
-          "delta": 8.699,
+          "delta": 8.806,
           "p": 2,
           "q": 3,
           "selected": false
@@ -677,9 +677,9 @@
       "fitted_label": "Smoothed trend + effort",
       "forecast": [
         {
-          "boot_median": 6.1708,
+          "boot_median": 6.1709,
           "hi80": 6.6945,
-          "hi95": 6.8831,
+          "hi95": 6.883,
           "lo80": 5.6343,
           "lo95": 5.2995,
           "mean": 6.1751,
@@ -690,41 +690,41 @@
           "hi80": 6.6932,
           "hi95": 6.9893,
           "lo80": 5.6246,
-          "lo95": 5.2657,
+          "lo95": 5.2656,
           "mean": 6.1931,
           "step": 2
         },
         {
-          "boot_median": 6.2189,
+          "boot_median": 6.219,
           "hi80": 6.7323,
           "hi95": 7.061,
           "lo80": 5.7094,
-          "lo95": 5.3818,
+          "lo95": 5.3819,
           "mean": 6.2111,
           "step": 3
         },
         {
-          "boot_median": 6.2559,
+          "boot_median": 6.2566,
           "hi80": 6.8131,
           "hi95": 7.1253,
-          "lo80": 5.6112,
-          "lo95": 5.2281,
+          "lo80": 5.6111,
+          "lo95": 5.2282,
           "mean": 6.2291,
           "step": 4
         },
         {
           "boot_median": 6.2149,
           "hi80": 6.7974,
-          "hi95": 7.1353,
-          "lo80": 5.6357,
+          "hi95": 7.1352,
+          "lo80": 5.6355,
           "lo95": 5.2989,
           "mean": 6.2471,
           "step": 5
         },
         {
-          "boot_median": 6.2131,
+          "boot_median": 6.2137,
           "hi80": 6.8058,
-          "hi95": 7.0382,
+          "hi95": 7.0381,
           "lo80": 5.6228,
           "lo95": 5.2611,
           "mean": 6.2651,
